@@ -145,13 +145,13 @@ export class CutscenePlayer {
     if (this.def.manhwaFrame) {
       ctx.strokeStyle = 'rgba(247, 213, 139, 0.58)';
       ctx.lineWidth = 1.4;
-      ctx.strokeRect(10.5, 24.5, VIEW_W - 21, VIEW_H - 35);
+      ctx.strokeRect(10.5, 26.5, VIEW_W - 21, VIEW_H - 37);
       ctx.strokeStyle = 'rgba(255, 158, 187, 0.28)';
       ctx.lineWidth = 1;
-      ctx.strokeRect(14.5, 28.5, VIEW_W - 29, VIEW_H - 43);
+      ctx.strokeRect(14.5, 30.5, VIEW_W - 29, VIEW_H - 45);
       for (const [cx, cy] of [
-        [10.5, 24.5],
-        [VIEW_W - 10.5, 24.5],
+        [10.5, 26.5],
+        [VIEW_W - 10.5, 26.5],
         [10.5, VIEW_H - 10.5],
         [VIEW_W - 10.5, VIEW_H - 10.5]
       ]) {
@@ -159,85 +159,70 @@ export class CutscenePlayer {
       }
     }
 
-    // Smooth chapter title plaque (auto-hides & shifts top-left on dramatic/centered splash arts so faces stay clear)
-    const isDramatic = this.def.effect === 'dramatic';
-    const topLeftPlaque = isDramatic || this.def.imageKey === 'cg_l2_intro';
-    const dramAlpha = topLeftPlaque
-      ? this.elapsed < 1.75
-        ? Math.min(1, this.elapsed / 0.25)
-        : Math.max(0, 1 - (this.elapsed - 1.75) / 0.55)
-      : Math.min(1, this.elapsed / 0.45);
     const overlayAlpha = Math.min(1, this.elapsed / 0.45);
 
-    if (this.def.titleBanner && dramAlpha > 0.01) {
-      ctx.save();
-      ctx.globalAlpha = dramAlpha;
-      ctx.font = '800 10.5px Montserrat, Nunito, sans-serif';
-      const tw = Math.max(228, Math.ceil(ctx.measureText(this.def.titleBanner).width) + 46);
-      const tx = topLeftPlaque ? 22 : Math.floor((VIEW_W - tw) / 2);
-      const ty = topLeftPlaque ? Math.round(28 - (1 - dramAlpha) * 8) : 30;
-      const centerTextX = tx + tw / 2;
-      drawGlassPanel(ctx, tx, ty, tw, 22, 11, true, '#f7d58b');
-      drawDiamond(ctx, tx + 14, ty + 11, 3.6, '#f7d58b');
-      drawDiamond(ctx, tx + tw - 14, ty + 11, 3.6, '#f7d58b');
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#fff5d6';
-      ctx.fillText(this.def.titleBanner, centerTextX, ty + 14.5);
-
-      if (this.def.subtitleBanner) {
-        ctx.font = '700 9px Nunito, sans-serif';
-        const sw = Math.min(540, Math.ceil(ctx.measureText(this.def.subtitleBanner).width) + 28);
-        const sx = topLeftPlaque ? 22 : Math.floor((VIEW_W - sw) / 2);
-        const sy = ty + 26;
-        drawGlassPanel(ctx, sx, sy, sw, 18, 9, false);
-        ctx.fillStyle = '#fbcfe8';
-        ctx.fillText(this.def.subtitleBanner, sx + sw / 2, sy + 12);
-      }
-      ctx.textAlign = 'left';
-      ctx.restore();
-    }
-
-    // Korean otome-isekai floating System Window card (kept clear of summoned orb on right)
+    // Compact Korean otome-isekai System Window card in upper-left dark bedroom wall
     if (this.def.systemCard && this.def.systemCard.length > 0) {
       ctx.save();
       ctx.globalAlpha = overlayAlpha;
-      const sx = 30;
-      const sy = 36;
-      const sw = 342;
-      const sh = 78;
-      drawGlassPanel(ctx, sx, sy, sw, sh, 12, true, '#f7d58b');
-      drawDiamond(ctx, sx + 14, sy + 16, 4, '#fde047');
-      drawDiamond(ctx, sx + sw - 14, sy + 16, 4, '#fde047');
+      const sx = 18;
+      const sy = 30;
+      const sw = 266;
+      const sh = 64;
+      drawGlassPanel(ctx, sx, sy, sw, sh, 10, true, '#f7d58b');
+      drawDiamond(ctx, sx + 12, sy + 14, 3.5, '#fde047');
+      drawDiamond(ctx, sx + sw - 12, sy + 14, 3.5, '#fde047');
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#fde68a';
-      ctx.font = '800 10.5px Montserrat, Nunito, sans-serif';
-      ctx.fillText(this.def.systemCard[0], sx + sw / 2, sy + 20);
+      ctx.font = '800 9px Montserrat, Nunito, sans-serif';
+      ctx.fillText(this.def.systemCard[0], sx + sw / 2, sy + 17);
 
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = '700 9.5px Nunito, sans-serif';
+      ctx.font = '700 8.5px Nunito, sans-serif';
       this.def.systemCard.slice(1).forEach((row, idx) => {
         ctx.fillStyle = idx === 0 ? '#a5f3fc' : '#fce7f3';
-        ctx.fillText(row, sx + sw / 2, sy + 42 + idx * 17, sw - 24);
+        ctx.fillText(row, sx + sw / 2, sy + 35 + idx * 14, sw - 18);
       });
       ctx.textAlign = 'left';
       ctx.restore();
     }
 
-    // Top cinematic letterbox bar + clickable Skip button
-    ctx.fillStyle = 'rgba(12, 9, 24, 0.85)';
-    ctx.fillRect(0, 0, VIEW_W, 18);
+    // Top cinematic letterbox bar: title on left + controls & Skip button on right (never overlaps artwork)
+    ctx.fillStyle = 'rgba(12, 9, 24, 0.9)';
+    ctx.fillRect(0, 0, VIEW_W, 22);
+    ctx.fillStyle = 'rgba(247, 213, 139, 0.35)';
+    ctx.fillRect(0, 21.5, VIEW_W, 0.8);
+
+    if (this.def.titleBanner) {
+      drawDiamond(ctx, 16, 11, 3.2, '#f7d58b');
+      ctx.font = '800 9.5px Montserrat, Nunito, sans-serif';
+      const titleW = ctx.measureText(this.def.titleBanner).width;
+      let barText = this.def.titleBanner;
+      if (this.def.subtitleBanner) {
+        const combo = `${this.def.titleBanner}  •  ${this.def.subtitleBanner}`;
+        if (ctx.measureText(combo).width <= 385) barText = combo;
+      }
+      ctx.fillStyle = '#fde68a';
+      ctx.textAlign = 'left';
+      ctx.fillText(barText, 24, 14.5, 408);
+      if (barText === this.def.titleBanner && this.def.subtitleBanner && titleW < 230) {
+        ctx.fillStyle = '#fbcfe8';
+        ctx.font = '600 8.5px Nunito, sans-serif';
+        ctx.fillText(`• ${this.def.subtitleBanner}`, 28 + titleW, 14.5, Math.max(40, 404 - titleW));
+      }
+    }
+
     ctx.fillStyle = 'rgba(216, 180, 254, 0.72)';
     ctx.font = '700 8.5px Nunito, sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText('Пробел / Enter — далее', VIEW_W - 116, 12);
+    ctx.fillText('Пробел / Enter — далее', VIEW_W - 116, 14);
 
-    const skipBtn: MenuRect = { id: 'skip_cutscene', x: VIEW_W - 106, y: 2, w: 96, h: 15 };
-    drawGlassPanel(ctx, skipBtn.x, skipBtn.y, skipBtn.w, skipBtn.h, 7, true, '#ff9ebb');
+    const skipBtn: MenuRect = { id: 'skip_cutscene', x: VIEW_W - 106, y: 3, w: 96, h: 16 };
+    drawGlassPanel(ctx, skipBtn.x, skipBtn.y, skipBtn.w, skipBtn.h, 8, true, '#ff9ebb');
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffe5f1';
     ctx.font = '800 8.5px Nunito, sans-serif';
-    ctx.fillText('Пропустить ⏭', skipBtn.x + skipBtn.w / 2, skipBtn.y + 10.5);
+    ctx.fillText('Пропустить ⏭', skipBtn.x + skipBtn.w / 2, skipBtn.y + 11);
     ctx.textAlign = 'left';
 
     if (this.flashAlpha > 0) {

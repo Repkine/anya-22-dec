@@ -167,10 +167,10 @@ export function drawDialogueOverlay(
   const line = dlg.currentLine;
   if (!line) return;
 
-  const boxX = 24;
-  const boxY = VIEW_H - (hidePortrait ? 72 : 78);
-  const boxW = VIEW_W - 48;
-  const boxH = hidePortrait ? 60 : 66;
+  const boxX = hidePortrait ? 28 : 24;
+  const boxY = VIEW_H - (hidePortrait ? 64 : 78);
+  const boxW = hidePortrait ? VIEW_W - 56 : VIEW_W - 48;
+  const boxH = hidePortrait ? 54 : 66;
 
   drawGlassPanel(ctx, boxX, boxY, boxW, boxH, 10, false);
 
@@ -205,8 +205,10 @@ export function drawDialogueOverlay(
   ctx.fillStyle = '#f8fafc';
   ctx.font = '600 12px Nunito, sans-serif';
   const wrapped = wrapText(ctx, dlg.visibleText, boxX + boxW - textX - 28);
+  const rowStartY = boxY + (hidePortrait ? 22 : 26);
+  const rowStep = hidePortrait ? 13 : 14;
   wrapped.slice(0, 3).forEach((row, i) => {
-    ctx.fillText(row, textX, boxY + 26 + i * 14);
+    ctx.fillText(row, textX, rowStartY + i * rowStep);
   });
 
   if (dlg.isLineFinished) {
