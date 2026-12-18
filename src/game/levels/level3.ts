@@ -48,12 +48,14 @@ export const LEVEL_3: LevelDef = {
     { kind: 'snowdrift', x: 360, y: GROUND_Y - 22, minX: 280, maxX: 480, speed: 38, hp: 1, label: 'Сугроб' },
     { kind: 'wind_gust', x: 740, y: 210, minX: 560, maxX: 900, speed: 68, hp: 1, label: 'Ветер' },
     { kind: 'icicle', x: 1100, y: 110, minX: 1100, maxX: 1100, speed: 0, hp: 1, label: 'Сосулька' },
+    { kind: 'snowdrift', x: 1160, y: 190, minX: 1110, maxX: 1315, speed: 48, hp: 1, label: 'Наледь' },
     { kind: 'snowdrift', x: 1260, y: GROUND_Y - 22, minX: 1120, maxX: 1420, speed: 48, hp: 2, label: 'Слякоть' },
     { kind: 'wind_gust', x: 1680, y: 216, minX: 1500, maxX: 1840, speed: 74, hp: 2, label: 'Метель' },
     { kind: 'icicle', x: 2060, y: 110, minX: 2060, maxX: 2060, speed: 0, hp: 1, label: 'Сосулька' },
     { kind: 'anxiety', x: 2280, y: 210, minX: 2080, maxX: 2440, speed: 56, hp: 2, label: 'Мороз' },
     { kind: 'snowdrift', x: 2680, y: GROUND_Y - 22, minX: 2560, maxX: 2820, speed: 56, hp: 2, label: 'Сугроб' },
-    { kind: 'wind_gust', x: 2940, y: 224, minX: 2840, maxX: 3080, speed: 76, hp: 2, label: 'Вьюга' }
+    { kind: 'wind_gust', x: 2940, y: 224, minX: 2840, maxX: 3080, speed: 76, hp: 2, label: 'Вьюга' },
+    { kind: 'wind_gust', x: 3080, y: 168, minX: 2940, maxX: 3280, speed: 68, hp: 1, label: 'Пурга' }
   ],
   pickups: [
     { kind: 'coffee', x: 680, y: 230 },

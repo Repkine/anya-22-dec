@@ -64,7 +64,10 @@ export class GameEngine {
   onIce = false;
   coyote = 0;
   jumpBuf = 0;
+  airJumps = 1;
   landSquash = 0;
+  comboCount = 0;
+  comboTimer = 0;
   runDustTimer = 0;
   screenShake = 0;
   hp = 5;
@@ -215,7 +218,7 @@ export class GameEngine {
       return;
     }
 
-    this.updatePlatformer(dt, input, clicks.length > 0);
+    this.updatePlatformer(dt, input, clicks[0]);
   }
 
   private handleMenuInput(input: InputManager, clicks: { x: number; y: number }[]): void {
@@ -385,6 +388,9 @@ export class GameEngine {
     this.facing = 1;
     this.hp = this.maxHp;
     this.invuln = 0;
+    this.airJumps = 1;
+    this.comboCount = 0;
+    this.comboTimer = 0;
     this.hurtTimer = 0;
     if (!fromCheckpoint) this.tookDamage = false;
     this.bossStarted = false;
@@ -505,10 +511,14 @@ export class GameEngine {
     });
   }
 
-  private updatePlatformer(dt: number, input: InputManager, clickShoot = false): void {
+  private updatePlatformer(dt: number, input: InputManager, clickPos?: { x: number; y: number }): void {
     if (this.invuln > 0) this.invuln -= dt;
     if (this.shootCd > 0) this.shootCd -= dt;
     if (this.shootFlash > 0) this.shootFlash -= dt;
+    if (this.comboTimer > 0) {
+      this.comboTimer -= dt;
+      if (this.comboTimer <= 0) this.comboCount = 0;
+    }
 
     const dir = (input.held('right') ? 1 : 0) - (input.held('left') ? 1 : 0);
     if (dir !== 0) this.facing = dir as 1 | -1;
@@ -517,8 +527,12 @@ export class GameEngine {
     if (this.player.vx < targetVx) this.player.vx = Math.min(targetVx, this.player.vx + accel * dt);
     else if (this.player.vx > targetVx) this.player.vx = Math.max(targetVx, this.player.vx - accel * dt);
 
-    if (this.onGround) this.coyote = 0.12;
-    else if (this.coyote > 0) this.coyote -= dt;
+    if (this.onGround) {
+      this.coyote = 0.12;
+      this.airJumps = 1;
+    } else if (this.coyote > 0) {
+      this.coyote -= dt;
+    }
 
     if (input.justPressed('jump')) this.jumpBuf = 0.12;
     else if (this.jumpBuf > 0) this.jumpBuf -= dt;
@@ -529,22 +543,40 @@ export class GameEngine {
       this.coyote = 0;
       this.jumpBuf = 0;
       audio.jump();
+    } else if (this.jumpBuf > 0 && this.airJumps > 0) {
+      this.player.vy = -315;
+      this.airJumps = 0;
+      this.jumpBuf = 0;
+      audio.jump();
+      spawnParticles(this.particles, this.player.x + 11, this.player.y + this.player.h, '#6cf2ff', 6);
+      spawnParticles(this.particles, this.player.x + 11, this.player.y + this.player.h, '#ff9ebb', 4);
     }
     if (!input.held('jump') && this.player.vy < -130) this.player.vy *= 0.86;
 
-    if ((input.justPressed('shoot') || clickShoot) && this.shootCd <= 0) {
+    if ((input.held('shoot') || Boolean(clickPos)) && this.shootCd <= 0) {
       this.shootCd = 0.24;
       this.shootFlash = 0.1;
       audio.mogotelShoot();
+      let vx = this.facing * 295;
+      let vy = 0;
+      if (clickPos) {
+        const clickWorldX = clickPos.x + this.camX;
+        this.facing = clickWorldX >= this.player.x + 11 ? 1 : -1;
+        const muzzleX = this.player.x + (this.facing === 1 ? 22 : -2);
+        const muzzleY = this.player.y + 17;
+        const ang = Math.max(-0.48, Math.min(0.48, Math.atan2(clickPos.y - muzzleY, Math.max(24, Math.abs(clickWorldX - muzzleX)))));
+        vx = this.facing * 295 * Math.cos(ang);
+        vy = 295 * Math.sin(ang);
+      }
       this.projectiles.push({
         x: this.player.x + (this.facing === 1 ? 22 : -2),
         y: this.player.y + 17,
-        vx: this.facing * 290,
-        vy: 0,
+        vx,
+        vy,
         r: 4,
         fromPlayer: true,
         colorSeed: Math.floor(Math.random() * 5),
-        life: 1.2,
+        life: 1.25,
         kind: 'mogatel'
       });
     }
@@ -715,13 +747,35 @@ export class GameEngine {
           if (!e.alive) continue;
           if (overlaps(pr.x - pr.r, pr.y - pr.r, pr.r * 2, pr.r * 2, e.x, e.y, e.w, e.h)) {
             e.hp -= 1;
-            e.stunTimer = 0.2;
+            e.stunTimer = 0.22;
+            e.x = Math.max(e.minX, Math.min(e.maxX, e.x + Math.sign(pr.vx || 1) * 10));
+            if ((e.kind === 'dust_bunny' || e.kind === 'jira_ticket' || e.kind === 'snowdrift') && Math.abs(e.y - e.startY) < 4) {
+              e.vy = -90;
+            }
             hit = true;
             spawnParticles(this.particles, pr.x, pr.y, '#ff6b9d', 8);
             if (e.hp <= 0) {
               e.alive = false;
               this.hitstop = 0.032;
-              this.spawnFloatingText(e.x + e.w / 2, e.y, 'МОГНУЛА!', '#ff9ebb');
+              this.comboCount += 1;
+              this.comboTimer = 3.5;
+              const comboLabel =
+                this.comboCount >= 4
+                  ? `×${this.comboCount} ЗЛОДЕЙКА!`
+                  : this.comboCount === 3
+                    ? '×3 СУПЕР-МОГ!'
+                    : this.comboCount === 2
+                      ? '×2 МОГ!'
+                      : 'МОГНУЛА!';
+              this.spawnFloatingText(
+                e.x + e.w / 2,
+                e.y,
+                comboLabel,
+                this.comboCount >= 3 ? '#fde047' : '#ff9ebb'
+              );
+              if (this.comboCount >= 2) {
+                spawnParticles(this.particles, e.x + e.w / 2, e.y + 10, '#6cf2ff', 6);
+              }
               audio.enemyDefeat();
             } else audio.enemyHit();
             break;

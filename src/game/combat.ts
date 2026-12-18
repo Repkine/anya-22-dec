@@ -83,7 +83,17 @@ export function updateEnemies(
         if (e.y > GROUND_Y + 8) e.alive = false;
       }
     } else {
-      e.x += e.vx * dt;
+      const slow = e.stunTimer > 0 ? 0.35 : 1;
+      const isLunger =
+        e.kind === 'bed_mess' || e.kind === 'client' || e.kind === 'colleague' || e.kind === 'map_bug';
+      const nearSameRow = isLunger && Math.abs(player.x - e.x) < 145 && Math.abs(player.y - e.y) < 48;
+      if (nearSameRow && e.stunTimer <= 0) {
+        const chaseDir = player.x < e.x ? -1 : 1;
+        e.vx = chaseDir * Math.abs(e.vx);
+        e.facing = chaseDir as 1 | -1;
+      }
+      const lungeMult = nearSameRow ? 1.45 : 1;
+      e.x += e.vx * lungeMult * slow * dt;
       if (e.x < e.minX) {
         e.x = e.minX;
         e.vx = Math.abs(e.vx);
@@ -93,27 +103,46 @@ export function updateEnemies(
         e.vx = -Math.abs(e.vx);
         e.facing = -1;
       }
+
       if (e.kind === 'frying_pan' || e.kind === 'map_bug') {
-        e.y = e.startY - Math.abs(Math.sin(performance.now() * 0.005 + e.x * 0.02)) * 24;
-      } else if (e.kind === 'anxiety') {
-        e.y = e.startY + Math.sin(performance.now() * 0.004 + e.x * 0.03) * 14;
+        e.y = e.startY - Math.abs(Math.sin(performance.now() * 0.0055 + e.x * 0.02)) * 26;
+      } else if (e.kind === 'dust_bunny' || e.kind === 'jira_ticket' || e.kind === 'snowdrift') {
+        e.vy += 460 * dt;
+        e.y += e.vy * dt;
+        if (e.y >= e.startY) {
+          e.y = e.startY;
+          const hopWave = Math.sin(performance.now() * 0.0042 + e.x * 0.03);
+          e.vy = hopWave > 0.72 && e.stunTimer <= 0 ? -175 : 0;
+        }
+      } else if (e.kind === 'anxiety' || e.kind === 'wind_gust') {
+        const dx = Math.abs(player.x - e.x);
+        const swoop = dx < 145 && player.y > e.startY - 10 ? Math.max(0, 1 - dx / 145) * 28 : 0;
+        e.y = e.startY + Math.sin(performance.now() * 0.004 + e.x * 0.03) * 14 + swoop;
       }
 
-      if (e.kind === 'deepseek' || e.kind === 'dirty_dishes' || e.kind === 'tg_bot') {
+      if (
+        e.kind === 'deepseek' ||
+        e.kind === 'dirty_dishes' ||
+        e.kind === 'tg_bot' ||
+        e.kind === 'client' ||
+        e.kind === 'lag_wifi'
+      ) {
         e.shootTimer -= dt;
-        if (e.shootTimer <= 0 && Math.abs(player.x - e.x) < 260) {
-          e.shootTimer = e.kind === 'dirty_dishes' ? 3.0 : 2.4;
+        const maxDist = e.kind === 'client' || e.kind === 'lag_wifi' ? 210 : 260;
+        if (e.shootTimer <= 0 && Math.abs(player.x - e.x) < maxDist) {
+          e.shootTimer =
+            e.kind === 'dirty_dishes' || e.kind === 'client' ? 3.0 : e.kind === 'lag_wifi' ? 3.2 : 2.4;
           const dir = player.x < e.x ? -1 : 1;
           projectiles.push({
             x: e.x + e.w / 2,
             y: e.y + 8,
-            vx: dir * 125,
-            vy: e.kind === 'dirty_dishes' ? -80 : 12,
+            vx: dir * (e.kind === 'lag_wifi' ? 105 : 125),
+            vy: e.kind === 'dirty_dishes' || e.kind === 'client' ? -80 : 12,
             r: 4,
             fromPlayer: false,
             colorSeed: 0,
             life: 2.3,
-            kind: e.kind === 'dirty_dishes' ? 'drop' : 'glitch'
+            kind: e.kind === 'dirty_dishes' ? 'drop' : e.kind === 'client' ? 'question' : 'glitch'
           });
         }
       }

@@ -50,11 +50,13 @@ export const LEVEL_2: LevelDef = {
   enemies: [
     { kind: 'colleague', x: 340, y: GROUND_Y - 28, minX: 220, maxX: 520, speed: 44, hp: 1, label: 'Коллега' },
     { kind: 'client', x: 600, y: GROUND_Y - 28, minX: 500, maxX: 780, speed: 48, hp: 2, label: 'Заказчик' },
+    { kind: 'jira_ticket', x: 640, y: 200, minX: 575, maxX: 745, speed: 52, hp: 1, label: 'JIRA' },
     { kind: 'deepseek', x: 840, y: 182, minX: 680, maxX: 1020, speed: 58, hp: 2, label: 'DeepSeek' },
     { kind: 'jira_ticket', x: 1200, y: GROUND_Y - 26, minX: 1140, maxX: 1420, speed: 54, hp: 1, label: 'JIRA' },
     { kind: 'tg_bot', x: 1420, y: 186, minX: 1260, maxX: 1660, speed: 62, hp: 2, label: 'TG-бот 502' },
     { kind: 'lag_wifi', x: 1740, y: GROUND_Y - 26, minX: 1620, maxX: 1960, speed: 38, hp: 2, label: 'Wi-Fi 99%' },
     { kind: 'map_bug', x: 2040, y: GROUND_Y - 26, minX: 1920, maxX: 2240, speed: 64, hp: 2, label: 'Баг Карты' },
+    { kind: 'tg_bot', x: 2140, y: 176, minX: 2070, maxX: 2280, speed: 56, hp: 1, label: 'Бот упал!' },
     { kind: 'client', x: 2340, y: GROUND_Y - 28, minX: 2180, maxX: 2560, speed: 52, hp: 2, label: 'СРОЧНО!' },
     { kind: 'deepseek', x: 2480, y: 174, minX: 2300, maxX: 2640, speed: 66, hp: 2, label: 'Нейрозло' }
   ],

@@ -26,20 +26,37 @@ export function drawEnemy(ctx: CanvasRenderingContext2D, e: Enemy, camX: number,
     const dw = custom.naturalWidth * scale;
     const cx = x + e.w / 2;
     const isHangingIcicle = e.kind === 'icicle' && !e.triggered && y < 270;
-    const phase = time * 8 + e.x * 0.05;
-    const bounce = isHangingIcicle ? 0 : Math.abs(Math.sin(phase));
-    const sx = isHangingIcicle ? 1 : 1 + Math.sin(phase) * 0.05;
-    const sy = isHangingIcicle ? 1 : 1 - Math.sin(phase) * 0.05;
+    const isHopper = e.kind === 'dust_bunny' || e.kind === 'jira_ticket' || e.kind === 'snowdrift';
+    const isFlyer = e.kind === 'anxiety' || e.kind === 'wind_gust' || e.kind === 'deepseek' || e.kind === 'tg_bot';
+    const airborne = isHopper && e.vy < -15;
+    const phase = time * (Math.abs(e.vx) > 65 ? 11 : 8) + e.x * 0.05;
+    const bounce = isHangingIcicle ? 0 : isHopper ? 0 : Math.abs(Math.sin(phase));
+    const sx = isHangingIcicle
+      ? 1
+      : airborne
+        ? 0.9
+        : isHopper && e.vy > 30
+          ? 1.12
+          : 1 + Math.sin(phase) * 0.05;
+    const sy = isHangingIcicle
+      ? 1
+      : airborne
+        ? 1.12
+        : isHopper && e.vy > 30
+          ? 0.88
+          : 1 - Math.sin(phase) * 0.05;
     const tilt = isHangingIcicle
       ? 0
-      : e.kind === 'anxiety'
-        ? Math.sin(time * 4) * 0.06
+      : isFlyer
+        ? e.facing * 0.08 + Math.sin(time * 4.5 + e.x * 0.02) * 0.05
         : Math.sin(phase) * 0.05;
 
     if (!isHangingIcicle) {
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+      const groundOffset = isHopper ? Math.max(0, e.startY - e.y) : 0;
+      const shScale = Math.max(0.45, 1 - groundOffset * 0.015);
+      ctx.fillStyle = `rgba(0, 0, 0, ${(0.2 * shScale).toFixed(2)})`;
       ctx.beginPath();
-      ctx.ellipse(cx, y + e.h, Math.min(18, dw * 0.38), 4, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, y + e.h + groundOffset, Math.min(18, dw * 0.38) * shScale, 4 * shScale, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -53,31 +70,52 @@ export function drawEnemy(ctx: CanvasRenderingContext2D, e: Enemy, camX: number,
     ctx.drawImage(custom, -dw / 2, -targetH, dw, targetH);
     ctx.restore();
     if (e.label) {
-      ctx.font = '700 9px Nunito, sans-serif';
-      const tw = ctx.measureText(e.label).width + 8;
-      ctx.fillStyle = 'rgba(15, 12, 28, 0.78)';
+      ctx.font = '700 7.5px Nunito, sans-serif';
+      const tw = Math.ceil(ctx.measureText(e.label).width) + 10;
+      const th = 10.5;
+      const lx = Math.floor(cx - tw / 2);
+      const ly = Math.floor(y + e.h - targetH - 13);
+      ctx.fillStyle = 'rgba(18, 12, 34, 0.56)';
       ctx.beginPath();
-      ctx.roundRect(Math.floor(cx - tw / 2), y + e.h - targetH - 16, Math.ceil(tw), 13, 4);
+      ctx.roundRect(lx, ly, tw, th, 5.2);
       ctx.fill();
-      ctx.fillStyle = '#fde68a';
+      ctx.strokeStyle = 'rgba(247, 213, 139, 0.42)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.roundRect(lx + 0.4, ly + 0.4, tw - 0.8, th - 0.8, 5);
+      ctx.stroke();
+      ctx.lineWidth = 1;
+      ctx.fillStyle = '#fff3cf';
       ctx.textAlign = 'center';
-      ctx.fillText(e.label, cx, y + e.h - targetH - 6);
+      ctx.fillText(e.label, cx, ly + 7.8);
       ctx.textAlign = 'left';
+
+      if (e.maxHp > 1 && e.hp < e.maxHp) {
+        const bw = 24;
+        const bx = Math.floor(cx - bw / 2);
+        const by = ly + th + 1.5;
+        ctx.fillStyle = 'rgba(15, 10, 28, 0.65)';
+        ctx.fillRect(bx, by, bw, 2.5);
+        ctx.fillStyle = '#fb7185';
+        ctx.fillRect(bx, by, Math.max(2, Math.floor((bw * e.hp) / e.maxHp)), 2.5);
+      }
     }
     if (e.bubbleText && (e.bubbleTimer ?? 0) > 0) {
-      ctx.font = '700 8px Nunito, sans-serif';
-      const bw = Math.max(44, Math.ceil(ctx.measureText(e.bubbleText).width) + 12);
+      ctx.font = '700 7.5px Nunito, sans-serif';
+      const bw = Math.max(40, Math.ceil(ctx.measureText(e.bubbleText).width) + 11);
       const bx = Math.floor(cx - bw / 2);
-      const by = y + e.h - targetH - (e.label ? 33 : 19);
-      ctx.fillStyle = '#ffffff';
+      const by = Math.floor(y + e.h - targetH - (e.label ? 29 : 17));
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
       ctx.beginPath();
-      ctx.roundRect(bx, by, bw, 14, 5);
+      ctx.roundRect(bx, by, bw, 13, 5);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(30, 27, 46, 0.25)';
+      ctx.strokeStyle = 'rgba(167, 139, 250, 0.55)';
+      ctx.lineWidth = 0.8;
       ctx.stroke();
+      ctx.lineWidth = 1;
       ctx.fillStyle = '#1e1b2e';
       ctx.textAlign = 'center';
-      ctx.fillText(e.bubbleText, cx, by + 10);
+      ctx.fillText(e.bubbleText, cx, by + 9.2);
       ctx.textAlign = 'left';
     }
     ctx.restore();

@@ -159,28 +159,38 @@ export class CutscenePlayer {
       }
     }
 
-    // Smooth chapter title plaque
+    // Smooth chapter title plaque (auto-hides & shifts top-left on dramatic boss splash arts so faces stay clear)
+    const isDramatic = this.def.effect === 'dramatic';
+    const dramAlpha = isDramatic
+      ? this.elapsed < 1.75
+        ? Math.min(1, this.elapsed / 0.25)
+        : Math.max(0, 1 - (this.elapsed - 1.75) / 0.55)
+      : Math.min(1, this.elapsed / 0.45);
     const overlayAlpha = Math.min(1, this.elapsed / 0.45);
-    if (this.def.titleBanner) {
+
+    if (this.def.titleBanner && dramAlpha > 0.01) {
       ctx.save();
-      ctx.globalAlpha = overlayAlpha;
-      ctx.font = '800 11px Montserrat, Nunito, sans-serif';
-      const tw = Math.max(260, Math.ceil(ctx.measureText(this.def.titleBanner).width) + 54);
-      const tx = Math.floor((VIEW_W - tw) / 2);
-      drawGlassPanel(ctx, tx, 30, tw, 24, 12, true, '#f7d58b');
-      drawDiamond(ctx, tx + 15, 42, 4, '#f7d58b');
-      drawDiamond(ctx, tx + tw - 15, 42, 4, '#f7d58b');
+      ctx.globalAlpha = dramAlpha;
+      ctx.font = '800 10.5px Montserrat, Nunito, sans-serif';
+      const tw = Math.max(228, Math.ceil(ctx.measureText(this.def.titleBanner).width) + 46);
+      const tx = isDramatic ? 22 : Math.floor((VIEW_W - tw) / 2);
+      const ty = isDramatic ? Math.round(28 - (1 - dramAlpha) * 8) : 30;
+      const centerTextX = tx + tw / 2;
+      drawGlassPanel(ctx, tx, ty, tw, 22, 11, true, '#f7d58b');
+      drawDiamond(ctx, tx + 14, ty + 11, 3.6, '#f7d58b');
+      drawDiamond(ctx, tx + tw - 14, ty + 11, 3.6, '#f7d58b');
       ctx.textAlign = 'center';
       ctx.fillStyle = '#fff5d6';
-      ctx.fillText(this.def.titleBanner, VIEW_W / 2, 46);
+      ctx.fillText(this.def.titleBanner, centerTextX, ty + 14.5);
 
       if (this.def.subtitleBanner) {
-        ctx.font = '700 9.5px Nunito, sans-serif';
-        const sw = Math.min(540, Math.ceil(ctx.measureText(this.def.subtitleBanner).width) + 34);
-        const sx = Math.floor((VIEW_W - sw) / 2);
-        drawGlassPanel(ctx, sx, 58, sw, 20, 10, false);
+        ctx.font = '700 9px Nunito, sans-serif';
+        const sw = Math.min(540, Math.ceil(ctx.measureText(this.def.subtitleBanner).width) + 28);
+        const sx = isDramatic ? 22 : Math.floor((VIEW_W - sw) / 2);
+        const sy = ty + 26;
+        drawGlassPanel(ctx, sx, sy, sw, 18, 9, false);
         ctx.fillStyle = '#fbcfe8';
-        ctx.fillText(this.def.subtitleBanner, VIEW_W / 2, 71.5);
+        ctx.fillText(this.def.subtitleBanner, sx + sw / 2, sy + 12);
       }
       ctx.textAlign = 'left';
       ctx.restore();

@@ -36,6 +36,7 @@ export const LEVEL_1: LevelDef = {
     { x: 1005, y: 206, w: 355, h: 12, kind: 'oneway', prop: 'bg_surface' },
     { x: 1415, y: 216, w: 175, h: 12, kind: 'oneway', prop: 'bg_surface' },
     { x: 1565, y: 256, w: 245, h: 12, kind: 'oneway', prop: 'bg_surface' },
+    { x: 1860, y: 210, w: 104, h: 12, kind: 'oneway', prop: 'hanging_home' },
     // Room 3 (Hallway): floor-grounded ottomans & wall-bracketed shelves -> secret Kim Woo-bin behind curtain
     { x: 1960, y: 262, w: 94, h: 12, kind: 'oneway', prop: 'ottoman' },
     { x: 2105, y: 210, w: 108, h: 12, kind: 'oneway', prop: 'shelf_books' },
@@ -50,8 +51,10 @@ export const LEVEL_1: LevelDef = {
     { kind: 'bed_mess', x: 380, y: GROUND_Y - 28, minX: 290, maxX: 540, speed: 42, hp: 1, label: 'Бардак' },
     { kind: 'anxiety', x: 640, y: 230, minX: 520, maxX: 790, speed: 46, hp: 1, label: 'Тревога' },
     { kind: 'dirty_dishes', x: 1020, y: GROUND_Y - 28, minX: 900, maxX: 1220, speed: 34, hp: 2, label: 'Посуда' },
+    { kind: 'dust_bunny', x: 1120, y: 188, minX: 1030, maxX: 1320, speed: 56, hp: 1, label: 'Крошки' },
     { kind: 'frying_pan', x: 1240, y: GROUND_Y - 24, minX: 1140, maxX: 1460, speed: 58, hp: 1, label: 'Завтрак' },
     { kind: 'dust_bunny', x: 1620, y: GROUND_Y - 20, minX: 1500, maxX: 1790, speed: 64, hp: 1, label: 'Пыль' },
+    { kind: 'anxiety', x: 1680, y: 175, minX: 1520, maxX: 1810, speed: 50, hp: 1, label: 'Суета' },
     { kind: 'anxiety', x: 2040, y: 224, minX: 1900, maxX: 2220, speed: 52, hp: 2, label: 'Спешка' },
     { kind: 'dirty_dishes', x: 2240, y: GROUND_Y - 28, minX: 2100, maxX: 2420, speed: 38, hp: 2, label: 'Тарелки' },
     { kind: 'dust_bunny', x: 2480, y: GROUND_Y - 20, minX: 2380, maxX: 2610, speed: 66, hp: 1, label: 'Крошки' }
