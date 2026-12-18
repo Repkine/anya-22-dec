@@ -14,6 +14,7 @@ export class FinaleScene {
   timer = 0;
   downloadNoticeTimer = 0;
   confetti: Particle[] = [];
+  postcardStyle: 'group' | 'couple' = 'group';
   private lastCgKey = '';
   private cgFade = 0;
 
@@ -22,6 +23,7 @@ export class FinaleScene {
     this.timer = 0;
     this.downloadNoticeTimer = 0;
     this.confetti = [];
+    this.postcardStyle = 'group';
     this.lastCgKey = '';
     this.cgFade = 0;
     audio.stopBgm();
@@ -88,7 +90,10 @@ export class FinaleScene {
     octx.fillStyle = '#18102a';
     octx.fillRect(0, 0, W, H);
 
-    const art = assets.get('cg_finale_group') ?? assets.get('bg_finale_party');
+    const art =
+      this.postcardStyle === 'couple'
+        ? assets.get('cg_epilogue_couple') ?? assets.get('cg_finale_group')
+        : assets.get('cg_finale_group') ?? assets.get('bg_finale_party');
     if (art) {
       const sc = Math.max(W / art.naturalWidth, H / art.naturalHeight);
       const dw = art.naturalWidth * sc;
@@ -128,9 +133,11 @@ export class FinaleScene {
     }
     octx.restore();
 
+    const filename =
+      this.postcardStyle === 'couple' ? 'С_Днём_Рождения_Аня_и_Егор_22_декабря.png' : 'С_Днём_Рождения_Аня_22_декабря.png';
     const triggerDownload = () => {
       const link = document.createElement('a');
-      link.download = 'С_Днём_Рождения_Аня_22_декабря.png';
+      link.download = filename;
       link.href = out.toDataURL('image/png');
       document.body.appendChild(link);
       link.click();
@@ -339,27 +346,41 @@ export class FinaleScene {
     ctx.font = '800 14px Montserrat, Nunito, sans-serif';
     ctx.fillText('✦ 22 ДЕКАБРЯ • С ДНЁМ РОЖДЕНИЯ, АНЯ! ✦', VIEW_W / 2, 48);
 
-    // Left framed Group Birthday Photo
-    const photo = assets.get('cg_finale_group') ?? partyBg;
+    // Left framed Postcard Preview (switchable Group vs Couple)
+    const photo =
+      this.postcardStyle === 'couple'
+        ? assets.get('cg_epilogue_couple') ?? assets.get('cg_finale_group') ?? partyBg
+        : assets.get('cg_finale_group') ?? partyBg;
     if (photo) {
       ctx.save();
       ctx.beginPath();
-      ctx.roundRect(60, 62, 256, 144, 10);
+      ctx.roundRect(60, 58, 256, 138, 10);
       ctx.clip();
-      const sc = Math.max(256 / photo.naturalWidth, 144 / photo.naturalHeight);
+      const sc = Math.max(256 / photo.naturalWidth, 138 / photo.naturalHeight);
       const pw = photo.naturalWidth * sc;
       const ph = photo.naturalHeight * sc;
-      ctx.drawImage(photo, 60 + (256 - pw) / 2, 62 + (144 - ph) / 2, pw, ph);
+      ctx.drawImage(photo, 60 + (256 - pw) / 2, 58 + (138 - ph) / 2, pw, ph);
       ctx.restore();
     }
-    ctx.strokeStyle = '#f7d58b';
+    ctx.strokeStyle = this.postcardStyle === 'couple' ? '#ff9ebb' : '#f7d58b';
     ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.roundRect(60.5, 62.5, 255, 143, 10);
+    ctx.roundRect(60.5, 58.5, 255, 137, 10);
     ctx.stroke();
     ctx.lineWidth = 1;
-    drawDiamond(ctx, 68, 70, 3.5, '#fde68a');
-    drawDiamond(ctx, 308, 70, 3.5, '#fde68a');
+    drawDiamond(ctx, 68, 66, 3.5, '#fde68a');
+    drawDiamond(ctx, 308, 66, 3.5, '#fde68a');
+
+    const groupTab: MenuRect = { id: 'card_style_group', x: 60, y: 201, w: 124, h: 20 };
+    const coupleTab: MenuRect = { id: 'card_style_couple', x: 192, y: 201, w: 124, h: 20 };
+    drawGlassPanel(ctx, groupTab.x, groupTab.y, groupTab.w, groupTab.h, 8, this.postcardStyle === 'group', '#f7d58b');
+    drawGlassPanel(ctx, coupleTab.x, coupleTab.y, coupleTab.w, coupleTab.h, 8, this.postcardStyle === 'couple', '#ff9ebb');
+    ctx.textAlign = 'center';
+    ctx.fillStyle = this.postcardStyle === 'group' ? '#fff5d6' : '#cbd5e1';
+    ctx.font = '700 8.5px Nunito, sans-serif';
+    ctx.fillText('👥 Все вместе', groupTab.x + groupTab.w / 2, groupTab.y + 13);
+    ctx.fillStyle = this.postcardStyle === 'couple' ? '#ffe5f1' : '#cbd5e1';
+    ctx.fillText('💕 Аня и Егор', coupleTab.x + coupleTab.w / 2, coupleTab.y + 13);
 
     // Right column: dedication + 2x3 compact secret badges
     ctx.textAlign = 'left';
@@ -398,20 +419,20 @@ export class FinaleScene {
     // 6/6 Secret Reward Banner
     const foundCount = ALL_SECRETS.filter((k) => save.secrets[k]).length;
     const allFound = foundCount === ALL_SECRETS.length;
-    drawGlassPanel(ctx, 60, 218, 520, 38, 12, true, allFound ? '#fde047' : '#a78bfa');
+    drawGlassPanel(ctx, 60, 228, 520, 32, 11, true, allFound ? '#fde047' : '#a78bfa');
     ctx.textAlign = 'center';
     ctx.fillStyle = allFound ? '#fef08a' : '#e2e8f0';
-    ctx.font = allFound ? '800 11px Montserrat, Nunito, sans-serif' : '700 10.5px Nunito, sans-serif';
+    ctx.font = allFound ? '800 10.5px Montserrat, Nunito, sans-serif' : '700 10px Nunito, sans-serif';
     ctx.fillText(
       allFound
         ? '👑 Ура! Ты собрала все 6 секретов — за подарком теперь иди к Егору!'
         : `Собрано секретов: ${foundCount}/6 — собери все 6, чтобы открыть главный сюрприз!`,
       VIEW_W / 2,
-      241
+      248
     );
 
-    const downloadRect: MenuRect = { id: 'download_card', x: 92, y: 268, w: 224, h: 34 };
-    const menuRect: MenuRect = { id: 'finale_menu', x: 332, y: 268, w: 216, h: 34 };
+    const downloadRect: MenuRect = { id: 'download_card', x: 92, y: 270, w: 224, h: 34 };
+    const menuRect: MenuRect = { id: 'finale_menu', x: 332, y: 270, w: 216, h: 34 };
 
     drawGlassPanel(ctx, downloadRect.x, downloadRect.y, downloadRect.w, downloadRect.h, 12, true, '#ff9ebb');
     ctx.fillStyle = '#fff5d6';
@@ -427,6 +448,6 @@ export class FinaleScene {
     ctx.fillText('В меню (Enter)', menuRect.x + menuRect.w / 2, menuRect.y + 21);
     ctx.textAlign = 'left';
 
-    return [downloadRect, menuRect];
+    return [groupTab, coupleTab, downloadRect, menuRect];
   }
 }

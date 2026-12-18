@@ -29,7 +29,8 @@ if (typeof ResizeObserver !== 'undefined') {
 
 const input = new InputManager(canvas, () => audio.unlock());
 assets.preload([
-  // Prologue, Menu & Level 1 first
+  // Cover, Prologue & Level 1 first
+  'cg_menu_cover',
   'bg_home_bedroom',
   'bg_home',
   'bg_home_hallway',
@@ -42,6 +43,7 @@ assets.preload([
   'cg_boss_yulia',
   'cg_boss_nmh',
   // Level 2
+  'cg_l2_intro',
   'bg_office',
   'bg_office_analytics',
   'bg_office_meeting',

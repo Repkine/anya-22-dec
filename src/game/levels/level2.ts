@@ -68,6 +68,17 @@ export const LEVEL_2: LevelDef = {
     { kind: 'secret', secretId: 'lol_genshin', x: 2392, y: 132 },
     { kind: 'coffee', x: 2560, y: GROUND_Y - 28 }
   ],
+  introCutscene: {
+    imageKey: 'cg_l2_intro',
+    effect: 'sparkles',
+    manhwaFrame: true,
+    titleBanner: 'ГЛАВА 2 • NEWS MEDIA HOLDING',
+    subtitleBanner: 'Mash • SHOT • Проект Карта • TG-боты',
+    lines: [
+      { speaker: 'Аня', portrait: 'anya_office', text: 'News Media Holding... Опять Mash, SHOT, проект Карта и TG-боты.' },
+      { speaker: 'Аня', portrait: 'anya_office_smirk', text: 'И каждый кричит: «Аня, распиши новую фичу и поставь задачи на разработку!» Ща всех могну.' }
+    ]
+  },
   introDialogue: [
     { speaker: 'Аня', portrait: 'anya_office', text: 'News Media Holding... Опять Mash, SHOT, проект Карта и TG-боты.' },
     { speaker: 'Аня', portrait: 'anya_office_smirk', text: 'И каждый кричит: «Аня, распиши новую фичу и поставь задачи на разработку!» Ща всех могну.' }

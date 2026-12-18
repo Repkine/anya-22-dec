@@ -186,6 +186,16 @@ export class GameEngine {
       if (this.finale.phase === 'card') {
         for (const c of clicks) {
           const hit = this.activeRects.find((r) => c.x >= r.x && c.x <= r.x + r.w && c.y >= r.y && c.y <= r.y + r.h);
+          if (hit?.id === 'card_style_group') {
+            this.finale.postcardStyle = 'group';
+            audio.pickupCoffee();
+            return;
+          }
+          if (hit?.id === 'card_style_couple') {
+            this.finale.postcardStyle = 'couple';
+            audio.pickupCoffee();
+            return;
+          }
           if (hit?.id === 'download_card') {
             this.finale.downloadPostcard(this.save);
             return;

@@ -21,23 +21,22 @@ export function drawMenuScreen(
   ctx.fillStyle = '#140b24';
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 
-  const cover = assets.get('cg_prologue_1') ?? assets.get('bg_home');
+  const cover = assets.get('cg_menu_cover') ?? assets.get('cg_prologue_1') ?? assets.get('bg_home');
   if (cover) {
     ctx.save();
-    // Shift full-bleed cover right so Villainess Anya on the balcony shines cleanly on the right half
-    const scale = Math.max(VIEW_W / cover.naturalWidth, VIEW_H / cover.naturalHeight) * 1.04;
+    const scale = Math.max(VIEW_W / cover.naturalWidth, VIEW_H / cover.naturalHeight);
     const dw = cover.naturalWidth * scale;
     const dh = cover.naturalHeight * scale;
-    ctx.drawImage(cover, 108, (VIEW_H - dh) / 2, dw, dh);
+    ctx.drawImage(cover, (VIEW_W - dw) / 2, (VIEW_H - dh) / 2, dw, dh);
     ctx.restore();
   }
 
   // Rich plum-velvet left-to-right gradient wash so left typography & menu buttons pop
   const wash = ctx.createLinearGradient(0, 0, VIEW_W, 0);
-  wash.addColorStop(0, 'rgba(18, 9, 34, 0.96)');
-  wash.addColorStop(0.45, 'rgba(22, 11, 38, 0.88)');
-  wash.addColorStop(0.62, 'rgba(24, 12, 42, 0.42)');
-  wash.addColorStop(1, 'rgba(20, 10, 34, 0.14)');
+  wash.addColorStop(0, 'rgba(18, 9, 34, 0.94)');
+  wash.addColorStop(0.4, 'rgba(22, 11, 38, 0.82)');
+  wash.addColorStop(0.56, 'rgba(24, 12, 42, 0.25)');
+  wash.addColorStop(1, 'rgba(20, 10, 34, 0)');
   ctx.fillStyle = wash;
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 
