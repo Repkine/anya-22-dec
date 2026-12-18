@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Аня: Один обычный день — С Днём Рождения!</title>
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./favicon.png" />
+    <meta name="description" content="Единственный конец злодейки — один обычный день. Мини-игра в подарок на 22 декабря!" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://repkine.github.io/anya-22-dec/" />
+    <meta property="og:title" content="Аня: Один обычный день — С Днём Рождения!" />
+    <meta property="og:description" content="Единственный конец злодейки — один обычный день. Небольшая игра-подарок на 22 декабря!" />
+    <meta property="og:image" content="https://repkine.github.io/anya-22-dec/assets/cg_prologue_1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Nunito:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div class="stage">
+        <canvas id="game" width="1280" height="720"></canvas>
+        <button id="touch-toggle" class="touch-toggle" title="Экранные кнопки" type="button">📱</button>
+      </div>
+      <div id="touch-controls" class="touch-controls" aria-label="Управление">
+        <div class="touch-group">
+          <button class="tbtn" data-key="left" type="button">◀</button>
+          <button class="tbtn" data-key="right" type="button">▶</button>
+        </div>
+        <div class="touch-group">
+          <button class="tbtn tbtn-shoot" data-key="shoot" type="button">МОГА</button>
+          <button class="tbtn tbtn-jump" data-key="jump" type="button">▲</button>
+          <button class="tbtn tbtn-act" data-key="action" type="button">ОК</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

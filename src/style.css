@@ -1,0 +1,122 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, #1f1938 0%, #0d0b18 75%);
+  color: #f8f5ff;
+  font-family: 'Nunito', system-ui, sans-serif;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.stage {
+  position: relative;
+  width: min(96vw, calc(88vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border: 3px solid #3c2f63;
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 210, 140, 0.12);
+  background: #0b0a14;
+  overflow: hidden;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: auto;
+}
+
+.touch-toggle {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(15, 12, 28, 0.65);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+.touch-toggle:hover {
+  opacity: 1;
+}
+
+.touch-controls {
+  display: none;
+  width: min(96vw, 720px);
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px;
+}
+
+.touch-controls.visible {
+  display: flex;
+}
+
+.touch-group {
+  display: flex;
+  gap: 10px;
+}
+
+.tbtn {
+  min-width: 54px;
+  height: 50px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 2px solid #59448e;
+  background: #231a40;
+  color: #fff5d6;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.tbtn:active,
+.tbtn.active {
+  background: #4d3785;
+  transform: translateY(1px);
+}
+
+.tbtn-shoot {
+  border-color: #d45d9b;
+  background: #421d38;
+  font-size: 13px;
+}
+
+.tbtn-jump {
+  border-color: #5bc0be;
+  background: #1a3940;
+}
+
+.tbtn-act {
+  border-color: #f4b942;
+  background: #423315;
+  font-size: 13px;
+}

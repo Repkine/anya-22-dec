@@ -1,0 +1,10 @@
+node_modules/
+dist/
+refs/
+moodboard/
+Демка/
+scripts/
+GAME_BRIEF.md
+.DS_Store
+Thumbs.db
+*.log
