@@ -123,12 +123,32 @@ export class FinaleScene {
     }
     octx.restore();
 
-    const link = document.createElement('a');
-    link.download = 'С_Днём_Рождения_Аня_22_декабря.png';
-    link.href = out.toDataURL('image/png');
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    const triggerDownload = () => {
+      const link = document.createElement('a');
+      link.download = 'С_Днём_Рождения_Аня_22_декабря.png';
+      link.href = out.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    };
+
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    if (isTouch && typeof navigator.share === 'function' && typeof out.toBlob === 'function') {
+      out.toBlob((blob) => {
+        if (!blob) {
+          triggerDownload();
+          return;
+        }
+        const file = new File([blob], 'Anya_22_Dec_Birthday.png', { type: 'image/png' });
+        if (navigator.canShare?.({ files: [file] })) {
+          navigator.share({ files: [file], title: 'С Днём Рождения, Аня!' }).catch(() => triggerDownload());
+        } else {
+          triggerDownload();
+        }
+      }, 'image/png');
+    } else {
+      triggerDownload();
+    }
     this.downloadNoticeTimer = 2.6;
     audio.secretFound();
   }

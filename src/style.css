@@ -10,11 +10,14 @@ html,
 body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   background: radial-gradient(circle at top, #1f1938 0%, #0d0b18 75%);
   color: #f8f5ff;
   font-family: 'Nunito', system-ui, sans-serif;
   overflow: hidden;
   touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
 }
 
 #app {
@@ -25,7 +28,8 @@ body {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 10px;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
 }
 
 .stage {
@@ -37,6 +41,10 @@ body {
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 210, 140, 0.12);
   background: #0b0a14;
   overflow: hidden;
+}
+
+#app.touch-active .stage {
+  width: min(96vw, calc((100dvh - 110px) * 16 / 9));
 }
 
 #game {
@@ -119,4 +127,76 @@ body {
   border-color: #f4b942;
   background: #423315;
   font-size: 13px;
+}
+
+.rotate-hint {
+  display: none;
+  font-size: 12px;
+  color: rgba(248, 245, 255, 0.65);
+  text-align: center;
+}
+
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 560px) {
+  .rotate-hint {
+    display: block;
+  }
+}
+
+@media (max-width: 440px) {
+  .touch-group {
+    gap: 7px;
+  }
+  .tbtn {
+    min-width: 46px;
+    height: 48px;
+    padding: 0 9px;
+    font-size: 14px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  #app {
+    padding: 4px;
+    gap: 0;
+  }
+  .touch-toggle {
+    bottom: 60px;
+    z-index: 25;
+  }
+  .stage,
+  #app.touch-active .stage {
+    width: min(98vw, calc(96dvh * 16 / 9));
+    border-width: 2px;
+    border-radius: 8px;
+  }
+  .touch-controls.visible {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    width: 100%;
+    max-width: none;
+    padding: 0 max(14px, env(safe-area-inset-left)) 0 max(14px, env(safe-area-inset-right));
+    pointer-events: none;
+    z-index: 20;
+  }
+  .touch-group {
+    pointer-events: auto;
+  }
+  .tbtn {
+    background: rgba(28, 19, 52, 0.64);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    height: 46px;
+    min-width: 50px;
+  }
+  .tbtn-shoot {
+    background: rgba(66, 29, 56, 0.68);
+  }
+  .tbtn-jump {
+    background: rgba(26, 57, 64, 0.68);
+  }
+  .tbtn-act {
+    background: rgba(66, 51, 21, 0.68);
+  }
 }
