@@ -54,7 +54,7 @@ export const LEVEL_2: LevelDef = {
     { kind: 'deepseek', x: 840, y: 182, minX: 680, maxX: 1020, speed: 58, hp: 2, label: 'DeepSeek' },
     { kind: 'jira_ticket', x: 1200, y: GROUND_Y - 26, minX: 1140, maxX: 1420, speed: 54, hp: 1, label: 'JIRA' },
     { kind: 'tg_bot', x: 1420, y: 186, minX: 1260, maxX: 1660, speed: 62, hp: 2, label: 'TG-бот 502' },
-    { kind: 'lag_wifi', x: 1740, y: GROUND_Y - 26, minX: 1620, maxX: 1960, speed: 38, hp: 2, label: 'Wi-Fi 99%' },
+    { kind: 'lag_wifi', x: 1740, y: GROUND_Y - 26, minX: 1620, maxX: 1960, speed: 38, hp: 2, label: 'Отвалился VPN' },
     { kind: 'map_bug', x: 2040, y: GROUND_Y - 26, minX: 1920, maxX: 2240, speed: 64, hp: 2, label: 'Баг Карты' },
     { kind: 'tg_bot', x: 2140, y: 176, minX: 2070, maxX: 2280, speed: 56, hp: 1, label: 'Бот упал!' },
     { kind: 'client', x: 2340, y: GROUND_Y - 28, minX: 2180, maxX: 2560, speed: 52, hp: 2, label: 'СРОЧНО!' },
@@ -75,12 +75,12 @@ export const LEVEL_2: LevelDef = {
     titleBanner: 'ГЛАВА 2 • NEWS MEDIA HOLDING',
     subtitleBanner: 'Mash • SHOT • Проект Карта • TG-боты',
     lines: [
-      { speaker: 'Аня', portrait: 'anya_office', text: 'News Media Holding... Опять Mash, SHOT, проект Карта и TG-боты.' },
+      { speaker: 'Аня', portrait: 'anya_office', text: 'News Media Holding... Опять трафик, редакции, проект Карта и TG-боты.' },
       { speaker: 'Аня', portrait: 'anya_office_smirk', text: 'И каждый кричит: «Аня, распиши новую фичу и поставь задачи на разработку!» Ща всех могну.' }
     ]
   },
   introDialogue: [
-    { speaker: 'Аня', portrait: 'anya_office', text: 'News Media Holding... Опять Mash, SHOT, проект Карта и TG-боты.' },
+    { speaker: 'Аня', portrait: 'anya_office', text: 'News Media Holding... Опять трафик, редакции, проект Карта и TG-боты.' },
     { speaker: 'Аня', portrait: 'anya_office_smirk', text: 'И каждый кричит: «Аня, распиши новую фичу и поставь задачи на разработку!» Ща всех могну.' }
   ],
   bossCutscene: {
@@ -93,13 +93,13 @@ export const LEVEL_2: LevelDef = {
     lines: [
       { speaker: 'Лена', portrait: 'lena', text: 'Аня! У нас правки по Карте, TG-бот молчит, Mash и SHOT ждут описание новых фич и целого проекта, а созвон через минуту!' },
       { speaker: 'Антон', portrait: 'anton', text: '...И поставь все задачи на разработку в Jira.' },
-      { speaker: 'Аня', portrait: 'anya_office_smirk', text: 'Всё, рабочий день окончен! Могатель, режим дзена!' }
+      { speaker: 'Аня', portrait: 'anya_office_smirk', text: 'Всё, рабочий день окончен! Могатель, помогай!' }
     ]
   },
   bossDialogue: [
     { speaker: 'Лена', portrait: 'lena', text: 'Аня! У нас правки по Карте, TG-бот молчит, Mash и SHOT ждут описание новых фич и целого проекта, а созвон через минуту!' },
     { speaker: 'Антон', portrait: 'anton', text: '...И поставь все задачи на разработку в Jira.' },
-    { speaker: 'Аня', portrait: 'anya_office_smirk', text: 'Всё, рабочий день окончен! Могатель, режим дзена!' }
+    { speaker: 'Аня', portrait: 'anya_office_smirk', text: 'Всё, рабочий день окончен! Могатель, помогай!' }
   ],
   bossDefeatDialogue: [
     { speaker: 'Лена', portrait: 'lena', text: 'Ладно-ладно, все ТЗ и задачи на разработку приняты без правок! Беги уже домой!' },
@@ -116,6 +116,6 @@ export const LEVEL_2: LevelDef = {
   },
   secretReactions: {
     the_office: [{ speaker: 'Аня', portrait: 'anya_office_happy', text: 'Кружка из «Офиса»! «World’s Best Analyst» — забираю!' }],
-    lol_genshin: [{ speaker: 'Аня', portrait: 'anya_office_happy', text: 'Вечером точно в Genshin и в Лигу Легенд! Настроение +100.' }]
+    lol_genshin: [{ speaker: 'Аня', portrait: 'anya_office_happy', text: 'Вечером точно поиграю. В Генш или в Лол! Можно еще чуть чуть пожить.' }]
   }
 };

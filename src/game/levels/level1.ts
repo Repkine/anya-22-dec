@@ -78,12 +78,12 @@ export const LEVEL_1: LevelDef = {
         {
           speaker: 'Рассказчик',
           portrait: 'anya_home',
-          text: 'В одном далёком королевстве (точнее — в Москве, в декабре) жила невероятно умная девушка по имени Аня.'
+          text: 'В одном параллельном мире жила невероятно умная (и красивая!) девушка по имени Аня.'
         },
         {
           speaker: 'Рассказчик',
           portrait: 'anya_home',
-          text: 'Она в одиночку могла описать любую фичу и целый проект... но постоянно переживала и ощущала себя героиней манхвы про злодеек, где на каждом шагу — роковой дедлайн!'
+          text: 'Она в одиночку могла описать любую фичу и целый проект... но постоянно переживала из за всего и ощущала себя героиней манхвы про злодеек, где на каждом шагу — роковой дедлайн!'
         }
       ]
     },
@@ -150,7 +150,7 @@ export const LEVEL_1: LevelDef = {
     titleBanner: '✦ БОСС 1 • УГРОЗА ПОДЪЕЗДА ✦',
     subtitleBanner: 'Юлия Моретти — Хозяйка лифтового холла',
     lines: [
-      { speaker: 'Юлия Моретти', portrait: 'yulia', text: 'О, Аня, привет! А куда это ты так рано?' },
+      { speaker: 'Юлия Моретти', portrait: 'yulia', text: 'О, Аня, привет! А куда это ты так рано? Я тут жду очередного бомжа с которым поехать в лифте' },
       { speaker: 'Аня', portrait: 'anya_home_shock', text: 'Блин, не разговаривай со мной, чудовище...' }
     ]
   },
@@ -158,8 +158,8 @@ export const LEVEL_1: LevelDef = {
     imageKey: 'cg_l1_victory',
     effect: 'sparkles',
     lines: [
-      { speaker: 'Юлия Моретти', portrait: 'yulia', text: 'Ой-ой, ладно, беги уже! Красотка всё равно я!' },
-      { speaker: 'Аня', portrait: 'anya_home_happy', text: 'Фух, отмогалась. Лифт приехал — едем в News Media Holding!' }
+      { speaker: 'Юлия Моретти', portrait: 'yulia', text: 'Ой-ой, ладно, беги уже! Все равно я королева этого подъезда!' },
+      { speaker: 'Аня', portrait: 'anya_home_happy', text: 'Фух, могнула эту дуру. Теперь она отстала — едем в News Media Holding!' }
     ]
   },
   introDialogue: [
@@ -168,15 +168,15 @@ export const LEVEL_1: LevelDef = {
     { speaker: 'Аня', portrait: 'anya_home', text: 'A/D — бег, Пробел — прыжок, ЛКМ / Z — Могатель. Погнали.' }
   ],
   bossDialogue: [
-    { speaker: 'Юлия Моретти', portrait: 'yulia', text: 'О, Аня, привет! А куда это ты так рано?' },
+    { speaker: 'Юлия Моретти', portrait: 'yulia', text: 'О, Аня, привет! А куда это ты так рано? Я тут жду очередного бомжа с которым поехать в лифте' },
     { speaker: 'Аня', portrait: 'anya_home_shock', text: 'Блин, не разговаривай со мной, чудовище...' }
   ],
   bossDefeatDialogue: [
-    { speaker: 'Юлия Моретти', portrait: 'yulia', text: 'Ладно-ладно, беги уже! Красотка всё равно я!' },
-    { speaker: 'Аня', portrait: 'anya_home_happy', text: 'Фух. Наконец-то лифт... Впереди News Media Holding.' }
+    { speaker: 'Юлия Моретти', portrait: 'yulia', text: 'Ой-ой, ладно, беги уже! Все равно я королева этого подъезда!' },
+    { speaker: 'Аня', portrait: 'anya_home_happy', text: 'Фух, могнула эту дуру. Теперь она отстала — едем в News Media Holding!' }
   ],
   secretReactions: {
-    one_piece: [{ speaker: 'Аня', portrait: 'anya_home_happy', text: 'Томик One Piece и шляпа Эйса! Сразу жить захотелось!' }],
-    kim_woobin: [{ speaker: 'Аня', portrait: 'anya_home_happy', text: 'ОГО, Ким У Бин!! Вот это я понимаю — доброе утро!' }]
+    one_piece: [{ speaker: 'Аня', portrait: 'anya_home_happy', text: 'Опа сюда лут. Обожаю ван пис. Еще и шляпа эйса' }],
+    kim_woobin: [{ speaker: 'Аня', portrait: 'anya_home_happy', text: 'ОГО, Ким У Бин!! Вот это я понимаю — доброе утро!. Егора я конечно люблю больше но он топ 2' }]
   }
 };

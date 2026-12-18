@@ -28,7 +28,7 @@ export const FINALE_GUESTS: FinaleGuest[] = [
   },
   {
     id: 'mama',
-    name: 'Мама Оксана',
+    name: 'Оксана',
     spriteKey: 'guest_mama',
     x: 278,
     targetH: 64,
@@ -81,7 +81,7 @@ export const FINALE_DARK_DIALOGUE: DialogueLine[] = [
 export const FINALE_PARTY_DIALOGUE: DialogueLine[] = [
   { speaker: 'Все хором', portrait: 'anya_winter_happy', cgKey: 'cg_finale_group', text: 'СЮРПРИЗ!! С ДНЁМ РОЖДЕНИЯ, АНЯ!!' },
   {
-    speaker: 'Мама Оксана',
+    speaker: 'Оксана',
     portrait: 'mama',
     cgKey: 'cg_wish_mama',
     text: 'Анечка, солнышко! Как я рада, что у тебя всё супер! Я тебя очень-очень люблю!'
@@ -90,7 +90,7 @@ export const FINALE_PARTY_DIALOGUE: DialogueLine[] = [
     speaker: 'Кабж',
     portrait: 'kabzh',
     cgKey: 'cg_wish_kabzh',
-    text: 'Аня, вообще не парься, всё будет хорошо — и на работе всё будет с кайфом!'
+    text: 'Аня, вообще зачилься, всё будет хорошо — и на работе всё будет с кайфом!'
   },
   {
     speaker: 'Соня, Алекс и Марти',
@@ -114,6 +114,6 @@ export const FINALE_PARTY_DIALOGUE: DialogueLine[] = [
     speaker: 'Егор',
     portrait: 'me',
     cgKey: 'cg_epilogue_couple',
-    text: 'Любимая Аня, с Днём Рождения! Даже самый тяжёлый день всегда заканчивается здесь, где мы все тебя очень любим.'
+    text: 'Любимая Аня, с Днём Рождения! Даже самый тяжёлый день всегда заканчивается здесь, где мы все тебя очень любим. 67'
   }
 ];

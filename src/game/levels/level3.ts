@@ -89,6 +89,6 @@ export const LEVEL_3: LevelDef = {
   ],
   secretReactions: {
     berries: [{ speaker: 'Аня', portrait: 'anya_winter_happy', text: 'Корзинка свежих ягод посреди декабря?! Обожаю!' }],
-    bear_meme: [{ speaker: 'Аня', portrait: 'anya_winter_happy', text: 'Ахаха, тот самый мем с медведем! «Прикольный медведь?»' }]
+    bear_meme: [{ speaker: 'Аня', portrait: 'anya_winter_happy', text: 'Ахаха, тот самый мем с медведем! «Прикольный медведь? Сосал?»' }]
   }
 };

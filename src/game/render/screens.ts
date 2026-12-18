@@ -78,11 +78,13 @@ export function drawMenuScreen(
   }
 
   // Left Villainess Manhwa title lockup
-  drawGlassPanel(ctx, 42, 26, 236, 22, 11, true, '#ff9ebb');
+  const badgeText = '22 ДЕКАБРЯ • Прекрасный день для злодейки';
+  ctx.font = '800 9.5px Montserrat, Nunito, sans-serif';
+  const badgeW = Math.max(236, Math.ceil(ctx.measureText(badgeText).width) + 38);
+  drawGlassPanel(ctx, 42, 26, badgeW, 22, 11, true, '#ff9ebb');
   drawDiamond(ctx, 56, 37, 4, '#ff9ebb');
   ctx.fillStyle = '#ffe5f1';
-  ctx.font = '800 9.5px Montserrat, Nunito, sans-serif';
-  ctx.fillText('22 ДЕКАБРЯ • МАНХВА-ПОДАРОК', 68, 40.5);
+  ctx.fillText(badgeText, 68, 40.5);
 
   ctx.save();
   ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
