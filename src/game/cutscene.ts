@@ -196,20 +196,14 @@ export class CutscenePlayer {
     if (this.def.titleBanner) {
       drawDiamond(ctx, 16, 11, 3.2, '#f7d58b');
       ctx.font = '800 9.5px Montserrat, Nunito, sans-serif';
-      const titleW = ctx.measureText(this.def.titleBanner).width;
       let barText = this.def.titleBanner;
       if (this.def.subtitleBanner) {
         const combo = `${this.def.titleBanner}  •  ${this.def.subtitleBanner}`;
-        if (ctx.measureText(combo).width <= 385) barText = combo;
+        if (ctx.measureText(combo).width <= 372) barText = combo;
       }
       ctx.fillStyle = '#fde68a';
       ctx.textAlign = 'left';
-      ctx.fillText(barText, 24, 14.5, 408);
-      if (barText === this.def.titleBanner && this.def.subtitleBanner && titleW < 230) {
-        ctx.fillStyle = '#fbcfe8';
-        ctx.font = '600 8.5px Nunito, sans-serif';
-        ctx.fillText(`• ${this.def.subtitleBanner}`, 28 + titleW, 14.5, Math.max(40, 404 - titleW));
-      }
+      ctx.fillText(barText, 24, 14.5, 372);
     }
 
     ctx.fillStyle = 'rgba(216, 180, 254, 0.72)';
