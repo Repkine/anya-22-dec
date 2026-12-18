@@ -159,9 +159,10 @@ export class CutscenePlayer {
       }
     }
 
-    // Smooth chapter title plaque (auto-hides & shifts top-left on dramatic boss splash arts so faces stay clear)
+    // Smooth chapter title plaque (auto-hides & shifts top-left on dramatic/centered splash arts so faces stay clear)
     const isDramatic = this.def.effect === 'dramatic';
-    const dramAlpha = isDramatic
+    const topLeftPlaque = isDramatic || this.def.imageKey === 'cg_l2_intro';
+    const dramAlpha = topLeftPlaque
       ? this.elapsed < 1.75
         ? Math.min(1, this.elapsed / 0.25)
         : Math.max(0, 1 - (this.elapsed - 1.75) / 0.55)
@@ -173,8 +174,8 @@ export class CutscenePlayer {
       ctx.globalAlpha = dramAlpha;
       ctx.font = '800 10.5px Montserrat, Nunito, sans-serif';
       const tw = Math.max(228, Math.ceil(ctx.measureText(this.def.titleBanner).width) + 46);
-      const tx = isDramatic ? 22 : Math.floor((VIEW_W - tw) / 2);
-      const ty = isDramatic ? Math.round(28 - (1 - dramAlpha) * 8) : 30;
+      const tx = topLeftPlaque ? 22 : Math.floor((VIEW_W - tw) / 2);
+      const ty = topLeftPlaque ? Math.round(28 - (1 - dramAlpha) * 8) : 30;
       const centerTextX = tx + tw / 2;
       drawGlassPanel(ctx, tx, ty, tw, 22, 11, true, '#f7d58b');
       drawDiamond(ctx, tx + 14, ty + 11, 3.6, '#f7d58b');
@@ -186,7 +187,7 @@ export class CutscenePlayer {
       if (this.def.subtitleBanner) {
         ctx.font = '700 9px Nunito, sans-serif';
         const sw = Math.min(540, Math.ceil(ctx.measureText(this.def.subtitleBanner).width) + 28);
-        const sx = isDramatic ? 22 : Math.floor((VIEW_W - sw) / 2);
+        const sx = topLeftPlaque ? 22 : Math.floor((VIEW_W - sw) / 2);
         const sy = ty + 26;
         drawGlassPanel(ctx, sx, sy, sw, 18, 9, false);
         ctx.fillStyle = '#fbcfe8';
