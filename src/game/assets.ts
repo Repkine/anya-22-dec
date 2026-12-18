@@ -24,6 +24,11 @@ class AssetManager {
     const img = new Image();
     this.cache.set(name, img);
     let triedFallback = false;
+    img.onload = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+    };
     img.onerror = () => {
       if (!triedFallback) {
         triedFallback = true;

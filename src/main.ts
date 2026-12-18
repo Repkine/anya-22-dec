@@ -29,6 +29,28 @@ if (typeof ResizeObserver !== 'undefined') {
 
 const input = new InputManager(canvas, () => audio.unlock());
 assets.preload([
+  // Prologue, Menu & Level 1 first
+  'bg_home_bedroom',
+  'bg_home',
+  'bg_home_hallway',
+  'bg_hall',
+  'cg_prologue_1',
+  'cg_prologue_2',
+  'cg_prologue_3',
+  'cg_l1_intro',
+  'cg_l1_victory',
+  // Level 2
+  'bg_office',
+  'bg_office_analytics',
+  'bg_office_meeting',
+  'cg_l2_victory',
+  // Level 3 & Finale
+  'bg_winter',
+  'bg_winter_stop',
+  'cg_l3_intro',
+  'bg_finale_party',
+  'cg_finale_group',
+  // Portraits
   'portrait_anya_home',
   'portrait_anya_office',
   'portrait_anya_winter',
@@ -40,11 +62,7 @@ assets.preload([
   'portrait_kabzh',
   'portrait_sonya',
   'portrait_alsu',
-  'portrait_alina',
-  'cg_prologue_1',
-  'cg_prologue_2',
-  'cg_prologue_3',
-  'bg_home_bedroom'
+  'portrait_alina'
 ]);
 const engine = new GameEngine();
 

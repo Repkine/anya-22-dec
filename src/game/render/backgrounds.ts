@@ -34,7 +34,14 @@ export function drawBackground(
         ctx.fillRect(rx, 0, rw, VIEW_H);
         ctx.restore();
       } else {
-        drawHomeBg(ctx, camX);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(rx, 0, rw, VIEW_H);
+        ctx.clip();
+        if (theme === 'home') drawHomeBg(ctx, camX);
+        else if (theme === 'office') drawOfficeBg(ctx, camX, time);
+        else drawWinterBg(ctx, camX, time);
+        ctx.restore();
       }
 
       // Clean architectural doorway column / lamppost pillar separating adjacent zones

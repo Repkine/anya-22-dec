@@ -270,8 +270,56 @@ export class GameEngine {
     }
   }
 
+  private preloadLevelAssets(def: LevelDef): void {
+    const keys = new Set<string>(['pickup_coffee']);
+    def.rooms?.forEach((r) => keys.add(r.bgKey));
+    if (def.introCutscene?.imageKey) keys.add(def.introCutscene.imageKey);
+    if (def.victoryCutscene?.imageKey) keys.add(def.victoryCutscene.imageKey);
+    def.prologueSlides?.forEach((s) => keys.add(s.imageKey));
+
+    const prefix = `anya_${def.outfit}`;
+    keys.add(prefix);
+    for (const st of ['blink', 'idle2', 'jump', 'fall', 'land', 'hurt', 'shoot', 'run_shoot_0', 'run_shoot_1']) {
+      keys.add(`${prefix}_${st}`);
+    }
+    for (let i = 0; i < 8; i++) {
+      keys.add(`${prefix}_run_${i}`);
+    }
+
+    for (const e of def.enemies) keys.add(`enemy_${e.kind}`);
+    for (const b of def.bosses) keys.add(b.kind);
+    for (const p of def.platforms) {
+      if (p.prop && p.prop !== 'bg_surface') keys.add(`prop_${p.prop}`);
+    }
+    for (const s of def.secretIds) keys.add(`secret_${s}`);
+
+    if (def.hasChasePhase) {
+      for (const k of [
+        'bus_back',
+        'anya_winter_back_0',
+        'anya_winter_back_1',
+        'anya_winter_back_2',
+        'anya_winter_back_3',
+        'anya_winter_back_jump',
+        'bg_finale_party',
+        'cg_finale_group',
+        'guest_egor',
+        'guest_mama',
+        'guest_kabzh',
+        'guest_sonya_alex_marti',
+        'guest_alsu',
+        'guest_alina'
+      ]) {
+        keys.add(k);
+      }
+    }
+
+    assets.preload([...keys]);
+  }
+
   startLevel(id: LevelId, fromCheckpoint = false): void {
     const def = LEVELS[id];
+    this.preloadLevelAssets(def);
     this.level = def;
     this.screen = 'playing';
     if (!fromCheckpoint) this.checkpointReached = false;
