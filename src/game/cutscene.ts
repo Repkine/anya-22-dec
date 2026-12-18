@@ -23,7 +23,7 @@ export class CutscenePlayer {
   start(def: CutsceneDef): void {
     this.def = def;
     this.elapsed = 0;
-    this.flashAlpha = def.effect === 'sparkles' ? 0.85 : 0.35;
+    this.flashAlpha = def.effect === 'sparkles' ? 0.85 : def.effect === 'dramatic' ? 0.72 : 0.35;
     const palette =
       def.effect === 'morning'
         ? ['#fff7cc', '#fde68a', '#ffffff']
@@ -31,7 +31,9 @@ export class CutscenePlayer {
           ? ['#ffffff', '#e0f2fe', '#bae6fd']
           : def.effect === 'petals'
             ? ['#fb7185', '#ff9ebb', '#f43f5e', '#fde68a']
-            : ['#ff85b3', '#6cf2ff', '#fde047', '#c084fc'];
+            : def.effect === 'dramatic'
+              ? ['#fb7185', '#fde047', '#38bdf8', '#ffffff']
+              : ['#ff85b3', '#6cf2ff', '#fde047', '#c084fc'];
     const count = def.effect === 'snow' ? 42 : def.effect === 'petals' ? 32 : 28;
     this.motes = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * VIEW_W,
@@ -77,18 +79,38 @@ export class CutscenePlayer {
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 
     const img = assets.get(this.def.imageKey);
+    const snap = this.def.effect === 'dramatic' ? Math.max(0, 1 - this.elapsed / 0.45) : 0;
     if (img) {
       const t = Math.min(1, this.elapsed / 12);
-      const zoom = 1 + t * 0.07;
-      const panX = -t * 14;
+      const zoom = this.def.effect === 'dramatic' ? 1.04 + snap * 0.12 + t * 0.05 : 1 + t * 0.07;
+      const panX = this.def.effect === 'dramatic' ? Math.sin(this.elapsed * 38) * snap * 2.5 : -t * 14;
+      const panY = this.def.effect === 'dramatic' ? Math.cos(this.elapsed * 42) * snap * 2 : 0;
       const scale = Math.max(VIEW_W / img.naturalWidth, VIEW_H / img.naturalHeight) * zoom;
       const dw = img.naturalWidth * scale;
       const dh = img.naturalHeight * scale;
       const dx = (VIEW_W - dw) / 2 + panX;
-      const dy = (VIEW_H - dh) / 2;
+      const dy = (VIEW_H - dh) / 2 + panY;
       ctx.save();
-      ctx.globalAlpha = Math.min(1, this.elapsed / 0.35);
+      ctx.globalAlpha = Math.min(1, this.elapsed / (this.def.effect === 'dramatic' ? 0.18 : 0.35));
       ctx.drawImage(img, dx, dy, dw, dh);
+      ctx.restore();
+    }
+
+    if (this.def.effect === 'dramatic') {
+      ctx.save();
+      for (let i = 0; i < 16; i++) {
+        const ang = (i / 16) * Math.PI * 2 + this.elapsed * 0.25;
+        const x1 = VIEW_W / 2 + Math.cos(ang) * 195;
+        const y1 = VIEW_H / 2 + Math.sin(ang) * 110;
+        const x2 = VIEW_W / 2 + Math.cos(ang) * 390;
+        const y2 = VIEW_H / 2 + Math.sin(ang) * 230;
+        ctx.strokeStyle = i % 2 === 0 ? 'rgba(253, 224, 71, 0.16)' : 'rgba(251, 113, 133, 0.14)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
       ctx.restore();
     }
 

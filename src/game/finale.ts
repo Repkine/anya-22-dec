@@ -7,19 +7,23 @@ import { MenuRect } from './render/screens';
 import { drawAnya } from './render/spriteCharacters';
 import { drawSecretIcon } from './render/spriteEntities';
 import { drawDiamond, drawGlassPanel } from './render/uiPrimitives';
-import { GROUND_Y, Particle, SaveData, VIEW_H, VIEW_W } from './types';
+import { DialogueLine, GROUND_Y, Particle, SaveData, VIEW_H, VIEW_W } from './types';
 
 export class FinaleScene {
   phase: 'dark' | 'party' | 'card' = 'dark';
   timer = 0;
   downloadNoticeTimer = 0;
   confetti: Particle[] = [];
+  private lastCgKey = '';
+  private cgFade = 0;
 
   start(dialogue: DialogueBox): void {
     this.phase = 'dark';
     this.timer = 0;
     this.downloadNoticeTimer = 0;
     this.confetti = [];
+    this.lastCgKey = '';
+    this.cgFade = 0;
     audio.stopBgm();
     dialogue.start(FINALE_DARK_DIALOGUE, () => {
       this.phase = 'party';
@@ -51,6 +55,7 @@ export class FinaleScene {
 
   update(dt: number): void {
     this.timer += dt;
+    this.cgFade = Math.min(1, this.cgFade + dt * 3.2);
     if (this.downloadNoticeTimer > 0) {
       this.downloadNoticeTimer = Math.max(0, this.downloadNoticeTimer - dt);
     }
@@ -153,7 +158,7 @@ export class FinaleScene {
     audio.secretFound();
   }
 
-  draw(ctx: CanvasRenderingContext2D, save: SaveData, time: number): MenuRect[] {
+  draw(ctx: CanvasRenderingContext2D, save: SaveData, time: number, activeLine?: DialogueLine | null): MenuRect[] {
     if (this.phase === 'dark') {
       const homeBg = assets.get('bg_home');
       if (homeBg) {
@@ -265,6 +270,59 @@ export class FinaleScene {
     for (const p of this.confetti) {
       ctx.fillStyle = p.color;
       ctx.fillRect(Math.floor(p.x), Math.floor(p.y), p.size, p.size);
+    }
+
+    if (this.phase === 'party' && activeLine?.cgKey) {
+      if (this.lastCgKey !== activeLine.cgKey) {
+        this.lastCgKey = activeLine.cgKey;
+        this.cgFade = 0;
+      }
+      const wishCg = assets.get(activeLine.cgKey);
+      if (wishCg) {
+        const cw = 272;
+        const ch = 153;
+        const cx = Math.floor((VIEW_W - cw) / 2);
+        const cy = Math.floor(52 + Math.sin(time * 2.2) * 2.5);
+        ctx.save();
+        ctx.globalAlpha = this.cgFade;
+        ctx.shadowColor = activeLine.cgKey === 'cg_epilogue_couple' ? 'rgba(255, 158, 187, 0.55)' : 'rgba(12, 8, 28, 0.72)';
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = '#18102a';
+        ctx.beginPath();
+        ctx.roundRect(cx - 4, cy - 4, cw + 8, ch + 8, 12);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(cx, cy, cw, ch, 10);
+        ctx.clip();
+        const sc = Math.max(cw / wishCg.naturalWidth, ch / wishCg.naturalHeight);
+        const dw = wishCg.naturalWidth * sc;
+        const dh = wishCg.naturalHeight * sc;
+        ctx.drawImage(wishCg, cx + (cw - dw) / 2, cy + (ch - dh) / 2, dw, dh);
+        ctx.restore();
+
+        ctx.strokeStyle = activeLine.cgKey === 'cg_epilogue_couple' ? '#ff9ebb' : '#f7d58b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(cx, cy, cw, ch, 10);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(253, 230, 138, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(cx + 4, cy + 4, cw - 8, ch - 8, 7);
+        ctx.stroke();
+        for (const [dx, dy] of [
+          [cx + 6, cy + 6],
+          [cx + cw - 6, cy + 6],
+          [cx + 6, cy + ch - 6],
+          [cx + cw - 6, cy + ch - 6]
+        ]) {
+          drawDiamond(ctx, dx, dy, 4, '#fde68a');
+        }
+        ctx.restore();
+      }
     }
 
     if (this.phase !== 'card') return [];

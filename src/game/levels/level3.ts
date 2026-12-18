@@ -83,10 +83,10 @@ export const LEVEL_3: LevelDef = {
     }
   ],
   bossDefeatDialogue: [
-    { speaker: 'Аня', portrait: 'anya_winter', text: 'Успела в последнюю секунду! Ура, домой!' }
+    { speaker: 'Аня', portrait: 'anya_winter_happy', text: 'Успела в последнюю секунду! Ура, домой!' }
   ],
   secretReactions: {
-    berries: [{ speaker: 'Аня', portrait: 'anya_winter', text: 'Корзинка свежих ягод посреди декабря?! Обожаю!' }],
-    bear_meme: [{ speaker: 'Аня', portrait: 'anya_winter', text: 'Ахаха, тот самый мем с медведем! «Прикольный медведь?»' }]
+    berries: [{ speaker: 'Аня', portrait: 'anya_winter_happy', text: 'Корзинка свежих ягод посреди декабря?! Обожаю!' }],
+    bear_meme: [{ speaker: 'Аня', portrait: 'anya_winter_happy', text: 'Ахаха, тот самый мем с медведем! «Прикольный медведь?»' }]
   }
 };

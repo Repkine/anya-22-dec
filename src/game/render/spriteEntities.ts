@@ -222,6 +222,22 @@ export function drawPickup(ctx: CanvasRenderingContext2D, p: Pickup, camX: numbe
     ctx.arc(cx, cy, targetH * 0.85, 0, Math.PI * 2);
     ctx.fill();
     ctx.drawImage(custom, cx - dw / 2, cy - targetH / 2, dw, targetH);
+    if (p.kind === 'coffee') {
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.lineWidth = 1.2;
+      for (let w = 0; w < 2; w++) {
+        const rise = ((time * 16 + w * 7) % 12);
+        const sx = cx - 3 + w * 6 + Math.sin(time * 5 + w * 2) * 2;
+        const sy = cy - targetH / 2 - 1 - rise;
+        ctx.globalAlpha = Math.max(0, 1 - rise / 12) * 0.75;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy + 4);
+        ctx.quadraticCurveTo(sx - 2, sy + 2, sx + 1, sy);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = 1;
+    }
     return;
   }
 
@@ -322,6 +338,20 @@ export function drawProjectile(ctx: CanvasRenderingContext2D, pr: Projectile, ca
     ctx.fillStyle = orbGlow;
     ctx.beginPath();
     ctx.arc(x, y, pr.r * 2.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bright 4-point star core
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(x - 6, y);
+    ctx.lineTo(x - 1.5, y - 1.5);
+    ctx.lineTo(x, y - 6);
+    ctx.lineTo(x + 1.5, y - 1.5);
+    ctx.lineTo(x + 6, y);
+    ctx.lineTo(x + 1.5, y + 1.5);
+    ctx.lineTo(x, y + 6);
+    ctx.lineTo(x - 1.5, y + 1.5);
+    ctx.closePath();
     ctx.fill();
   } else if (pr.kind === 'jira') {
     ctx.fillStyle = '#1d4ed8';

@@ -169,6 +169,7 @@ export interface DialogueLine {
   portrait: string;
   text: string;
   color?: string;
+  cgKey?: string;
 }
 
 export interface Particle {
@@ -195,9 +196,10 @@ export interface FloatingText {
 
 export interface CutsceneDef {
   imageKey: string;
-  effect: 'morning' | 'sparkles' | 'snow' | 'petals';
+  effect: 'morning' | 'sparkles' | 'snow' | 'petals' | 'dramatic';
   lines: DialogueLine[];
   manhwaFrame?: boolean;
+  showPortraits?: boolean;
   titleBanner?: string;
   subtitleBanner?: string;
   systemCard?: string[];
@@ -225,6 +227,7 @@ export interface LevelDef {
   bossDefeatDialogue: DialogueLine[];
   introCutscene?: CutsceneDef;
   prologueSlides?: CutsceneDef[];
+  bossCutscene?: CutsceneDef;
   victoryCutscene?: CutsceneDef;
   secretIds: [SecretId, SecretId];
   secretReactions: Partial<Record<SecretId, DialogueLine[]>>;

@@ -139,12 +139,24 @@ export const LEVEL_1: LevelDef = {
       { speaker: 'Аня', portrait: 'anya_home', text: 'A/D — бег, Пробел — прыжок, ЛКМ / Z — Могатель. Пора наводить порядок.' }
     ]
   },
+  bossCutscene: {
+    imageKey: 'cg_boss_yulia',
+    effect: 'dramatic',
+    manhwaFrame: true,
+    showPortraits: true,
+    titleBanner: '✦ БОСС 1 • УГРОЗА ПОДЪЕЗДА ✦',
+    subtitleBanner: 'Юлия Моретти — Хозяйка лифтового холла',
+    lines: [
+      { speaker: 'Юлия Моретти', portrait: 'yulia', text: 'О, Аня, привет! А куда это ты так рано?' },
+      { speaker: 'Аня', portrait: 'anya_home_shock', text: 'Блин, не разговаривай со мной, чудовище...' }
+    ]
+  },
   victoryCutscene: {
     imageKey: 'cg_l1_victory',
     effect: 'sparkles',
     lines: [
       { speaker: 'Юлия Моретти', portrait: 'yulia', text: 'Ой-ой, ладно, беги уже! Красотка всё равно я!' },
-      { speaker: 'Аня', portrait: 'anya_home', text: 'Фух, отмогалась. Лифт приехал — едем в News Media Holding!' }
+      { speaker: 'Аня', portrait: 'anya_home_happy', text: 'Фух, отмогалась. Лифт приехал — едем в News Media Holding!' }
     ]
   },
   introDialogue: [
@@ -154,14 +166,14 @@ export const LEVEL_1: LevelDef = {
   ],
   bossDialogue: [
     { speaker: 'Юлия Моретти', portrait: 'yulia', text: 'О, Аня, привет! А куда это ты так рано?' },
-    { speaker: 'Аня', portrait: 'anya_home', text: 'Блин, не разговаривай со мной, чудовище...' }
+    { speaker: 'Аня', portrait: 'anya_home_shock', text: 'Блин, не разговаривай со мной, чудовище...' }
   ],
   bossDefeatDialogue: [
     { speaker: 'Юлия Моретти', portrait: 'yulia', text: 'Ладно-ладно, беги уже! Красотка всё равно я!' },
-    { speaker: 'Аня', portrait: 'anya_home', text: 'Фух. Наконец-то лифт... Впереди News Media Holding.' }
+    { speaker: 'Аня', portrait: 'anya_home_happy', text: 'Фух. Наконец-то лифт... Впереди News Media Holding.' }
   ],
   secretReactions: {
-    one_piece: [{ speaker: 'Аня', portrait: 'anya_home', text: 'Томик One Piece и шляпа Эйса! Сразу жить захотелось!' }],
-    kim_woobin: [{ speaker: 'Аня', portrait: 'anya_home', text: 'ОГО, Ким У Бин!! Вот это я понимаю — доброе утро!' }]
+    one_piece: [{ speaker: 'Аня', portrait: 'anya_home_happy', text: 'Томик One Piece и шляпа Эйса! Сразу жить захотелось!' }],
+    kim_woobin: [{ speaker: 'Аня', portrait: 'anya_home_happy', text: 'ОГО, Ким У Бин!! Вот это я понимаю — доброе утро!' }]
   }
 };

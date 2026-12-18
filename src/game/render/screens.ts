@@ -1,6 +1,6 @@
 import { assets } from '../assets';
 import { ALL_SECRETS, LEVELS, SECRET_META } from '../levels';
-import { LevelId, SaveData, VIEW_H, VIEW_W } from '../types';
+import { LevelId, SaveData, SecretId, VIEW_H, VIEW_W } from '../types';
 import { drawSecretIcon } from './spriteEntities';
 import { drawDiamond, drawGlassPanel, drawKeycap } from './uiPrimitives';
 
@@ -236,21 +236,52 @@ export function drawLevelSelect(
   return rects;
 }
 
-export function drawCollectionScreen(ctx: CanvasRenderingContext2D, save: SaveData): MenuRect[] {
+function wrapModalText(ctx: CanvasRenderingContext2D, text: string, maxW: number): string[] {
+  const words = text.split(' ');
+  const lines: string[] = [];
+  let cur = '';
+  for (const w of words) {
+    const next = cur ? `${cur} ${w}` : w;
+    if (ctx.measureText(next).width > maxW && cur) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = next;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+export function drawCollectionScreen(
+  ctx: CanvasRenderingContext2D,
+  save: SaveData,
+  selectedSecret: SecretId | null = null,
+  showCoupon = false,
+  confirmReset = false,
+  time = 0
+): MenuRect[] {
   const bg = assets.get('bg_home');
   if (bg) {
     ctx.drawImage(bg, 0, 0, VIEW_W, VIEW_H);
-    ctx.fillStyle = 'rgba(14, 10, 28, 0.68)';
+    ctx.fillStyle = 'rgba(14, 10, 28, 0.72)';
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   } else {
     ctx.fillStyle = '#141126';
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   }
 
+  const foundCount = ALL_SECRETS.filter((s) => save.secrets[s]).length;
+  const allFound = foundCount === ALL_SECRETS.length;
+  const rects: MenuRect[] = [];
+
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ff9ebb';
-  ctx.font = '800 17px Montserrat, Nunito, sans-serif';
-  ctx.fillText('ЛЮБИМЫЕ ВЕЩИ АНИ (6 СЕКРЕТОВ)', VIEW_W / 2, 38);
+  ctx.font = '800 16px Montserrat, Nunito, sans-serif';
+  ctx.fillText(`КНИГА СЕКРЕТОВ АНИ (${foundCount}/6)`, VIEW_W / 2, 34);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '600 9.5px Nunito, sans-serif';
+  ctx.fillText('Нажми на найденную карточку, чтобы открыть заметку и арт', VIEW_W / 2, 48);
   ctx.textAlign = 'left';
 
   ALL_SECRETS.forEach((k, idx) => {
@@ -282,16 +313,138 @@ export function drawCollectionScreen(ctx: CanvasRenderingContext2D, save: SaveDa
     ctx.fillStyle = got ? '#e2e8f0' : '#94a3b8';
     ctx.font = '600 9.5px Nunito, sans-serif';
     ctx.fillText(got ? SECRET_META[k].desc : SECRET_META[k].hint, bx + 50, by + 42);
+
+    if (got) {
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '700 8px Nunito, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('✦ Открыть', bx + bw - 10, by + 16);
+      ctx.textAlign = 'left';
+      rects.push({ id: `secret_${k}`, x: bx, y: by, w: bw, h: bh });
+    }
   });
 
-  const backRect: MenuRect = { id: 'back', x: 245, y: 294, w: 150, h: 36 };
-  drawGlassPanel(ctx, backRect.x, backRect.y, backRect.w, backRect.h, 12, true);
+  const resetRect: MenuRect = { id: 'reset_confirm', x: 34, y: 294, w: 120, h: 34 };
+  drawGlassPanel(ctx, resetRect.x, resetRect.y, resetRect.w, resetRect.h, 10, confirmReset, '#fb7185');
   ctx.textAlign = 'center';
+  ctx.fillStyle = confirmReset ? '#fecdd3' : '#94a3b8';
+  ctx.font = '700 9.5px Nunito, sans-serif';
+  ctx.fillText(confirmReset ? 'Точно сбросить?' : 'Сброс прогресса', resetRect.x + resetRect.w / 2, resetRect.y + 20);
+  rects.push(resetRect);
+
+  const backRect: MenuRect = { id: 'back', x: allFound ? 200 : 245, y: 294, w: 146, h: 34 };
+  drawGlassPanel(ctx, backRect.x, backRect.y, backRect.w, backRect.h, 12, !selectedSecret && !showCoupon);
   ctx.fillStyle = '#fff5d6';
   ctx.font = '700 12px Nunito, sans-serif';
-  ctx.fillText('Назад (Esc)', VIEW_W / 2, backRect.y + 22);
+  ctx.fillText('Назад (Esc)', backRect.x + backRect.w / 2, backRect.y + 21);
+  rects.push(backRect);
+
+  if (allFound) {
+    const couponRect: MenuRect = { id: 'open_coupon', x: 368, y: 294, w: 238, h: 34 };
+    drawGlassPanel(ctx, couponRect.x, couponRect.y, couponRect.w, couponRect.h, 12, true, '#fde047');
+    ctx.fillStyle = '#fef08a';
+    ctx.font = '800 11.5px Montserrat, Nunito, sans-serif';
+    ctx.fillText('👑 Золотой купон подарка', couponRect.x + couponRect.w / 2, couponRect.y + 21);
+    rects.push(couponRect);
+  }
   ctx.textAlign = 'left';
-  return [backRect];
+
+  if (selectedSecret) {
+    const meta = SECRET_META[selectedSecret];
+    ctx.fillStyle = 'rgba(10, 8, 22, 0.8)';
+    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    drawGlassPanel(ctx, 96, 40, 448, 276, 16, true, '#f7d58b');
+    drawDiamond(ctx, 114, 58, 5, '#fde68a');
+    drawDiamond(ctx, 526, 58, 5, '#fde68a');
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ff9ebb';
+    ctx.font = '800 9.5px Montserrat, Nunito, sans-serif';
+    ctx.fillText(meta.tag.toUpperCase(), VIEW_W / 2, 62);
+
+    const art = assets.get(`secret_${selectedSecret}`);
+    const glow = ctx.createRadialGradient(VIEW_W / 2, 114, 6, VIEW_W / 2, 114, 54);
+    glow.addColorStop(0, 'rgba(253, 230, 138, 0.48)');
+    glow.addColorStop(1, 'rgba(253, 230, 138, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(VIEW_W / 2, 114, 54, 0, Math.PI * 2);
+    ctx.fill();
+    if (art) {
+      const sc = Math.min(82 / art.naturalWidth, 82 / art.naturalHeight);
+      const dw = art.naturalWidth * sc;
+      const dh = art.naturalHeight * sc;
+      ctx.drawImage(art, VIEW_W / 2 - dw / 2, 114 - dh / 2, dw, dh);
+    }
+
+    ctx.fillStyle = '#fff5d6';
+    ctx.font = '800 15px Montserrat, Nunito, sans-serif';
+    ctx.fillText(meta.title, VIEW_W / 2, 174);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '600 10.5px Nunito, sans-serif';
+    ctx.fillText(meta.desc, VIEW_W / 2, 192);
+
+    drawGlassPanel(ctx, 122, 204, 396, 60, 10, false, '#a78bfa');
+    ctx.fillStyle = '#fef3c7';
+    ctx.font = '600 10.5px Nunito, sans-serif';
+    const noteLines = wrapModalText(ctx, meta.note, 372);
+    noteLines.slice(0, 3).forEach((ln, i) => {
+      ctx.fillText(ln, VIEW_W / 2, 224 + i * 14);
+    });
+
+    const closeBtn: MenuRect = { id: 'close_modal', x: 245, y: 274, w: 150, h: 32 };
+    drawGlassPanel(ctx, closeBtn.x, closeBtn.y, closeBtn.w, closeBtn.h, 11, true, '#ff9ebb');
+    ctx.fillStyle = '#fff5d6';
+    ctx.font = '700 11.5px Nunito, sans-serif';
+    ctx.fillText('Закрыть', VIEW_W / 2, closeBtn.y + 20);
+    ctx.textAlign = 'left';
+    return [closeBtn];
+  }
+
+  if (showCoupon) {
+    ctx.fillStyle = 'rgba(10, 8, 22, 0.84)';
+    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    drawGlassPanel(ctx, 84, 52, 472, 254, 18, true, '#fde047');
+    ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.roundRect(92, 60, 456, 238, 13);
+    ctx.stroke();
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i < 10; i++) {
+      const sx = 112 + i * 44;
+      const sy = 76 + Math.sin(time * 3 + i) * 4;
+      drawDiamond(ctx, sx, sy, i % 2 === 0 ? 3.5 : 2.2, '#fde047');
+    }
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fde68a';
+    ctx.font = '800 14px Montserrat, Nunito, sans-serif';
+    ctx.fillText('👑 ЗОЛОТОЙ КУПОН ПОДАРКА • 22 ДЕКАБРЯ 👑', VIEW_W / 2, 110);
+
+    ctx.fillStyle = '#ff9ebb';
+    ctx.font = '800 12px Montserrat, Nunito, sans-serif';
+    ctx.fillText('СТАТУС: ВСЕ 6/6 СОКРОВИЩ АНИ СОБРАНЫ', VIEW_W / 2, 138);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '600 11.5px Nunito, sans-serif';
+    ctx.fillText('Этот купон подтверждает прохождение самого важного дня,', VIEW_W / 2, 172);
+    ctx.fillText('победу над Юлией Моретти, Леной, Антоном и декабрьской вьюгой.', VIEW_W / 2, 190);
+    ctx.fillStyle = '#fef08a';
+    ctx.font = '800 12px Montserrat, Nunito, sans-serif';
+    ctx.fillText('✦ Предъяви этот экран Егору за главным подарком! ✦', VIEW_W / 2, 222);
+
+    const closeBtn: MenuRect = { id: 'close_modal', x: 245, y: 252, w: 150, h: 34 };
+    drawGlassPanel(ctx, closeBtn.x, closeBtn.y, closeBtn.w, closeBtn.h, 11, true, '#fde047');
+    ctx.fillStyle = '#fff5d6';
+    ctx.font = '800 11.5px Nunito, sans-serif';
+    ctx.fillText('Забрать! ✦', VIEW_W / 2, closeBtn.y + 21);
+    ctx.textAlign = 'left';
+    return [closeBtn];
+  }
+
+  return rects;
 }
 
 export function drawPauseOverlay(ctx: CanvasRenderingContext2D, selected: number): MenuRect[] {

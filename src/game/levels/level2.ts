@@ -68,12 +68,25 @@ export const LEVEL_2: LevelDef = {
   ],
   introDialogue: [
     { speaker: 'Аня', portrait: 'anya_office', text: 'News Media Holding... Опять Mash, SHOT, проект Карта и TG-боты.' },
-    { speaker: 'Аня', portrait: 'anya_office', text: 'И каждый кричит: «Аня, распиши новую фичу и поставь задачи на разработку!» Ща всех могну.' }
+    { speaker: 'Аня', portrait: 'anya_office_smirk', text: 'И каждый кричит: «Аня, распиши новую фичу и поставь задачи на разработку!» Ща всех могну.' }
   ],
+  bossCutscene: {
+    imageKey: 'cg_boss_nmh',
+    effect: 'dramatic',
+    manhwaFrame: true,
+    showPortraits: true,
+    titleBanner: '✦ БОСС 2 • ТАНДЕМ ДЕДЛАЙНОВ ✦',
+    subtitleBanner: 'Лена & Антон — Финальное ревью в Переговорке',
+    lines: [
+      { speaker: 'Лена', portrait: 'lena', text: 'Аня! У нас правки по Карте, TG-бот молчит, Mash и SHOT ждут описание новых фич и целого проекта, а созвон через минуту!' },
+      { speaker: 'Антон', portrait: 'anton', text: '...И поставь все задачи на разработку в Jira.' },
+      { speaker: 'Аня', portrait: 'anya_office_smirk', text: 'Всё, рабочий день окончен! Могатель, режим дзена!' }
+    ]
+  },
   bossDialogue: [
     { speaker: 'Лена', portrait: 'lena', text: 'Аня! У нас правки по Карте, TG-бот молчит, Mash и SHOT ждут описание новых фич и целого проекта, а созвон через минуту!' },
     { speaker: 'Антон', portrait: 'anton', text: '...И поставь все задачи на разработку в Jira.' },
-    { speaker: 'Аня', portrait: 'anya_office', text: 'Всё, рабочий день окончен! Могатель, режим дзена!' }
+    { speaker: 'Аня', portrait: 'anya_office_smirk', text: 'Всё, рабочий день окончен! Могатель, режим дзена!' }
   ],
   bossDefeatDialogue: [
     { speaker: 'Лена', portrait: 'lena', text: 'Ладно-ладно, все ТЗ и задачи на разработку приняты без правок! Беги уже домой!' },
@@ -85,11 +98,11 @@ export const LEVEL_2: LevelDef = {
     lines: [
       { speaker: 'Лена', portrait: 'lena', text: 'Ладно-ладно, все новые фичи описаны, проекты согласованы и задачи в разработке! Беги отдыхать!' },
       { speaker: 'Антон', portrait: 'anton', text: '...Отличная работа. Иди домой.' },
-      { speaker: 'Аня', portrait: 'anya_office', text: 'Свобода!! На улице декабрь и снег — пора на автобус!' }
+      { speaker: 'Аня', portrait: 'anya_office_happy', text: 'Свобода!! На улице декабрь и снег — пора на автобус!' }
     ]
   },
   secretReactions: {
-    the_office: [{ speaker: 'Аня', portrait: 'anya_office', text: 'Кружка из «Офиса»! «World’s Best Analyst» — забираю!' }],
-    lol_genshin: [{ speaker: 'Аня', portrait: 'anya_office', text: 'Вечером точно в Genshin и в Лигу Легенд! Настроение +100.' }]
+    the_office: [{ speaker: 'Аня', portrait: 'anya_office_happy', text: 'Кружка из «Офиса»! «World’s Best Analyst» — забираю!' }],
+    lol_genshin: [{ speaker: 'Аня', portrait: 'anya_office_happy', text: 'Вечером точно в Genshin и в Лигу Легенд! Настроение +100.' }]
   }
 };

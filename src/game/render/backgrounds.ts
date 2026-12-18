@@ -56,9 +56,67 @@ export function drawBackground(
         }
       }
     }
-    if (theme === 'winter') {
-      ctx.fillStyle = 'rgba(241, 245, 249, 0.78)';
-      for (let i = 0; i < 48; i++) {
+    if (theme === 'home') {
+      ctx.save();
+      for (let s = 0; s < 3; s++) {
+        const bx = ((s * 240 - camX * 0.25) % (VIEW_W + 220) + VIEW_W + 220) % (VIEW_W + 220) - 80;
+        const beam = ctx.createLinearGradient(bx, 0, bx + 95, GROUND_Y);
+        beam.addColorStop(0, 'rgba(255, 244, 200, 0.09)');
+        beam.addColorStop(1, 'rgba(255, 244, 200, 0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(bx, 0);
+        ctx.lineTo(bx + 76, 0);
+        ctx.lineTo(bx + 152, GROUND_Y);
+        ctx.lineTo(bx + 34, GROUND_Y);
+        ctx.closePath();
+        ctx.fill();
+      }
+      for (let d = 0; d < 16; d++) {
+        const dx = ((d * 67 + time * 8 - camX * 0.45) % VIEW_W + VIEW_W) % VIEW_W;
+        const dy = (d * 39 + Math.sin(time * 1.4 + d) * 14 + VIEW_H) % (GROUND_Y - 24);
+        ctx.fillStyle = `rgba(255, 248, 214, ${0.28 + 0.22 * Math.sin(time * 2.5 + d)})`;
+        ctx.beginPath();
+        ctx.arc(dx, dy, d % 3 === 0 ? 1.5 : 1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    } else if (theme === 'office') {
+      ctx.save();
+      for (let m = 0; m < 10; m++) {
+        const mx = ((m * 118 - camX * 0.72) % (VIEW_W + 120) + VIEW_W + 120) % (VIEW_W + 120) - 40;
+        const my = 72 + (m % 3) * 34;
+        const pulse = 0.25 + 0.35 * Math.sin(time * 3.2 + m * 1.1);
+        ctx.fillStyle = m % 2 === 0 ? `rgba(56, 189, 248, ${pulse})` : `rgba(110, 231, 183, ${pulse})`;
+        ctx.beginPath();
+        ctx.arc(mx, my, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    } else if (theme === 'winter') {
+      ctx.save();
+      // Twinkling warm golden & rose festive street lights
+      for (let l = 0; l < 14; l++) {
+        const lx = ((l * 96 - camX * 0.65) % (VIEW_W + 100) + VIEW_W + 100) % (VIEW_W + 100) - 30;
+        const ly = 96 + (l % 4) * 26;
+        const alpha = 0.22 + 0.24 * Math.sin(time * 3.6 + l * 1.3);
+        ctx.fillStyle = l % 2 === 0 ? `rgba(253, 224, 71, ${alpha})` : `rgba(255, 158, 187, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(lx, ly, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Dual-layer parallax snowfall
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.45)';
+      for (let i = 0; i < 24; i++) {
+        const sx =
+          ((i * 89 + time * (10 + (i % 3) * 4) - camX * 0.28) % (VIEW_W + 20) + VIEW_W + 20) % (VIEW_W + 20) - 10;
+        const sy = (i * 53 + time * (14 + (i % 4) * 5)) % VIEW_H;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.82)';
+      for (let i = 0; i < 42; i++) {
         const sx =
           ((i * 73 + time * (18 + (i % 4) * 7) - camX * 0.55) % (VIEW_W + 20) + VIEW_W + 20) % (VIEW_W + 20) - 10;
         const sy = (i * 47 + time * (26 + (i % 5) * 8)) % VIEW_H;
@@ -67,6 +125,7 @@ export function drawBackground(
         ctx.arc(sx, sy, r, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.restore();
     }
     return drewAny;
   }

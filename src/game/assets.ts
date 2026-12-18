@@ -1,4 +1,4 @@
-const ASSET_VER = 'v3';
+const ASSET_VER = 'v4';
 
 class AssetManager {
   private cache = new Map<string, HTMLImageElement | null>();

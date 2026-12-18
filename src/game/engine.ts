@@ -32,6 +32,7 @@ import {
   Pickup,
   Projectile,
   SaveData,
+  SecretId,
   VIEW_H,
   VIEW_W
 } from './types';
@@ -49,6 +50,9 @@ export class GameEngine {
   menuIdx = 0;
   levelIdx = 0;
   pauseIdx = 0;
+  selectedSecret: SecretId | null = null;
+  showCoupon = false;
+  confirmReset = false;
   activeRects: MenuRect[] = [];
   hudRects: HudRect[] = [];
 
@@ -223,6 +227,12 @@ export class GameEngine {
     else this.levelIdx = idx;
 
     if (input.justPressed('pause') && this.screen !== 'menu') {
+      if (this.selectedSecret || this.showCoupon) {
+        this.selectedSecret = null;
+        this.showCoupon = false;
+        return;
+      }
+      this.confirmReset = false;
       this.screen = 'menu';
       return;
     }
@@ -233,6 +243,11 @@ export class GameEngine {
     }
 
     if (input.justPressed('action') || input.justPressed('jump')) {
+      if (this.selectedSecret || this.showCoupon) {
+        this.selectedSecret = null;
+        this.showCoupon = false;
+        return;
+      }
       if (this.screen === 'menu') this.triggerMenuAction(['start', 'levels', 'collection'][this.menuIdx]);
       else if (this.screen === 'level_select') this.triggerMenuAction(['lv_1', 'lv_2', 'lv_3', 'back'][this.levelIdx]);
       else this.screen = 'menu';
@@ -252,14 +267,40 @@ export class GameEngine {
   }
 
   private triggerMenuAction(id: string): void {
+    if (id !== 'reset_confirm') this.confirmReset = false;
     if (id === 'start' || id === 'lv_1') this.startLevel(1);
     else if (id === 'lv_2') this.startLevel(2);
     else if (id === 'lv_3') this.startLevel(3);
     else if (id === 'levels') {
       this.screen = 'level_select';
       this.levelIdx = 0;
-    } else if (id === 'collection') this.screen = 'collection';
-    else if (id === 'back' || id === 'menu') {
+    } else if (id === 'collection') {
+      this.selectedSecret = null;
+      this.showCoupon = false;
+      this.confirmReset = false;
+      this.screen = 'collection';
+    } else if (id.startsWith('secret_')) {
+      this.selectedSecret = id.replace('secret_', '') as SecretId;
+      audio.secretFound();
+    } else if (id === 'open_coupon') {
+      this.showCoupon = true;
+      audio.confettiPop();
+    } else if (id === 'close_modal') {
+      this.selectedSecret = null;
+      this.showCoupon = false;
+    } else if (id === 'reset_confirm') {
+      if (!this.confirmReset) {
+        this.confirmReset = true;
+      } else {
+        this.save = resetSave();
+        this.confirmReset = false;
+        this.selectedSecret = null;
+        this.showCoupon = false;
+        audio.pickupCoffee();
+      }
+    } else if (id === 'back' || id === 'menu') {
+      this.selectedSecret = null;
+      this.showCoupon = false;
       audio.stopBgm();
       this.triggerFade();
       this.screen = 'menu';
@@ -274,11 +315,22 @@ export class GameEngine {
     const keys = new Set<string>(['pickup_coffee']);
     def.rooms?.forEach((r) => keys.add(r.bgKey));
     if (def.introCutscene?.imageKey) keys.add(def.introCutscene.imageKey);
+    if (def.bossCutscene?.imageKey) keys.add(def.bossCutscene.imageKey);
     if (def.victoryCutscene?.imageKey) keys.add(def.victoryCutscene.imageKey);
     def.prologueSlides?.forEach((s) => keys.add(s.imageKey));
 
     const prefix = `anya_${def.outfit}`;
     keys.add(prefix);
+    keys.add(`portrait_anya_${def.outfit}`);
+    if (def.outfit === 'home') {
+      keys.add('portrait_anya_home_happy');
+      keys.add('portrait_anya_home_shock');
+    } else if (def.outfit === 'office') {
+      keys.add('portrait_anya_office_smirk');
+      keys.add('portrait_anya_office_happy');
+    } else {
+      keys.add('portrait_anya_winter_happy');
+    }
     for (const st of ['blink', 'idle2', 'jump', 'fall', 'land', 'hurt', 'shoot', 'run_shoot_0', 'run_shoot_1']) {
       keys.add(`${prefix}_${st}`);
     }
@@ -303,6 +355,11 @@ export class GameEngine {
         'anya_winter_back_jump',
         'bg_finale_party',
         'cg_finale_group',
+        'cg_wish_mama',
+        'cg_wish_kabzh',
+        'cg_wish_sonya_trio',
+        'cg_wish_girls',
+        'cg_epilogue_couple',
         'guest_egor',
         'guest_mama',
         'guest_kabzh',
@@ -525,6 +582,13 @@ export class GameEngine {
           this.triggerFade();
           this.screen = 'chase';
           audio.playBgm('chase');
+        });
+        return;
+      }
+      if (this.level.bossCutscene) {
+        this.startCutsceneQueue([{ def: this.level.bossCutscene }], () => {
+          this.triggerFade();
+          this.screen = 'playing';
         });
         return;
       }
@@ -800,16 +864,23 @@ export class GameEngine {
       return;
     }
     if (this.screen === 'collection') {
-      this.activeRects = drawCollectionScreen(ctx, this.save);
+      this.activeRects = drawCollectionScreen(
+        ctx,
+        this.save,
+        this.selectedSecret,
+        this.showCoupon,
+        this.confirmReset,
+        this.time
+      );
       return;
     }
     if (this.screen === 'cutscene') {
       this.activeRects = this.cutscene.draw(ctx);
-      if (this.dialogue.active) drawDialogueOverlay(ctx, this.dialogue, this.time, true);
+      if (this.dialogue.active) drawDialogueOverlay(ctx, this.dialogue, this.time, !this.cutscene.def?.showPortraits);
       return;
     }
     if (this.screen === 'finale') {
-      this.activeRects = this.finale.draw(ctx, this.save, this.time);
+      this.activeRects = this.finale.draw(ctx, this.save, this.time, this.dialogue.currentLine);
       if (this.dialogue.active) drawDialogueOverlay(ctx, this.dialogue, this.time);
       return;
     }

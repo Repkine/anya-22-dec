@@ -75,18 +75,39 @@ export function drawAnya(
     ctx.drawImage(custom, -dw / 2, -targetH, dw, targetH);
     ctx.shadowBlur = 0;
 
-    // Muzzle flash burst on Mogatel tip
+    // Muzzle flash burst + crisp magic ring & 4-point star flare on Mogatel tip
     if (shootFlash > 0) {
       const fx = dw * 0.48;
       const fy = -targetH * 0.44;
-      const grad = ctx.createRadialGradient(fx, fy, 1, fx, fy, 14);
-      grad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+      const ringR = 7 + (0.14 - Math.min(0.14, shootFlash)) * 75;
+      const grad = ctx.createRadialGradient(fx, fy, 1, fx, fy, 15);
+      grad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
       grad.addColorStop(0.45, 'rgba(108, 242, 255, 0.85)');
       grad.addColorStop(1, 'rgba(255, 107, 157, 0)');
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(fx, fy, 14, 0, Math.PI * 2);
+      ctx.arc(fx, fy, 15, 0, Math.PI * 2);
       ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 158, 187, 0.85)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(fx, fy, ringR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(fx - 9, fy);
+      ctx.lineTo(fx - 2, fy - 2);
+      ctx.lineTo(fx, fy - 9);
+      ctx.lineTo(fx + 2, fy - 2);
+      ctx.lineTo(fx + 9, fy);
+      ctx.lineTo(fx + 2, fy + 2);
+      ctx.lineTo(fx, fy + 9);
+      ctx.lineTo(fx - 2, fy + 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.lineWidth = 1;
     }
 
     ctx.restore();
@@ -217,6 +238,20 @@ export function drawBoss(ctx: CanvasRenderingContext2D, b: BossEntity, camX: num
         const a = time * 4 + (s * Math.PI) / 2;
         ctx.fillRect(Math.cos(a) * rad * 0.68 - 1.5, cy + Math.sin(a) * rad * 0.68 - 1.5, 3, 3);
       }
+
+      // Rotating Manhwa Phase-2 magic sigil ring beneath boss
+      const rx = b.kind === 'lena' ? 34 : 24;
+      ctx.save();
+      ctx.translate(0, b.h);
+      ctx.strokeStyle = b.kind === 'anton' ? 'rgba(125, 211, 252, 0.72)' : 'rgba(253, 224, 71, 0.75)';
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([5, 4]);
+      ctx.lineDashOffset = -time * 28;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, 7, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+      ctx.lineWidth = 1;
     }
 
     if (b.phase === 'windup' || b.phase === 'charge') {

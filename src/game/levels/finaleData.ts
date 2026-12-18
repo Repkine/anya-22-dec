@@ -79,35 +79,41 @@ export const FINALE_DARK_DIALOGUE: DialogueLine[] = [
 ];
 
 export const FINALE_PARTY_DIALOGUE: DialogueLine[] = [
-  { speaker: 'Все хором', portrait: 'me', text: 'СЮРПРИЗ!! С ДНЁМ РОЖДЕНИЯ, АНЯ!!' },
+  { speaker: 'Все хором', portrait: 'anya_winter_happy', cgKey: 'cg_finale_group', text: 'СЮРПРИЗ!! С ДНЁМ РОЖДЕНИЯ, АНЯ!!' },
   {
     speaker: 'Мама Оксана',
     portrait: 'mama',
+    cgKey: 'cg_wish_mama',
     text: 'Анечка, солнышко! Как я рада, что у тебя всё супер! Я тебя очень-очень люблю!'
   },
   {
     speaker: 'Кабж',
     portrait: 'kabzh',
+    cgKey: 'cg_wish_kabzh',
     text: 'Аня, вообще не парься, всё будет хорошо — и на работе всё будет с кайфом!'
   },
   {
     speaker: 'Соня, Алекс и Марти',
     portrait: 'sonya',
+    cgKey: 'cg_wish_sonya_trio',
     text: 'Мы с Алексом и Марти передаём огромный праздничный привет и крепко обнимаем! Марти: «Гав!»'
   },
   {
     speaker: 'Алсу',
     portrait: 'alsu',
+    cgKey: 'cg_wish_girls',
     text: 'С 22 декабря, наша самая лучшая! Пусть в жизни будет побольше ягод, аниме и тепла!'
   },
   {
     speaker: 'Алина',
     portrait: 'alina',
+    cgKey: 'cg_wish_girls',
     text: 'С днём рождения, Анечка! Сияй, отдыхай побольше, и пусть все мечты сбываются!'
   },
   {
     speaker: 'Егор',
     portrait: 'me',
+    cgKey: 'cg_epilogue_couple',
     text: 'Любимая Аня, с Днём Рождения! Даже самый тяжёлый день всегда заканчивается здесь, где мы все тебя очень любим.'
   }
 ];
